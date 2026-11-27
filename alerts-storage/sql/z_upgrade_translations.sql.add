@@ -1,0 +1,124 @@
+use alerts;
+
+# Software upgrade translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-upgrade-status", "{status}: software upgrade status for cluster {cluster_name}"),
+       ("en_GB", "upgrade-in-progress", "A software upgrade is in progress on cluster {cluster_name}. Current state: {upgrade_state}."),
+       ("en_GB", "upgrade-error", "A software upgrade error occurred on cluster {cluster_name}. State: {upgrade_state}. Error: {error_info}."),
+       ("en_GB", "upgrade-blocked", "The software upgrade on cluster {cluster_name} is blocked. Reason: {blocked_reason}."),
+       ("en_GB", "upgrade-completed", "Software upgrade completed on cluster {cluster_name}."),
+
+       ("en_US", "subject-upgrade-status", "{status}: software upgrade status for cluster {cluster_name}"),
+       ("en_US", "upgrade-in-progress", "A software upgrade is in progress on cluster {cluster_name}. Current state: {upgrade_state}."),
+       ("en_US", "upgrade-error", "A software upgrade error occurred on cluster {cluster_name}. State: {upgrade_state}. Error: {error_info}."),
+       ("en_US", "upgrade-blocked", "The software upgrade on cluster {cluster_name} is blocked. Reason: {blocked_reason}."),
+       ("en_US", "upgrade-completed", "Software upgrade completed on cluster {cluster_name}."),
+
+       ("fr_FR", "subject-upgrade-status", "{status}: état de la mise à niveau logicielle pour le cluster {cluster_name}"),
+       ("fr_FR", "upgrade-in-progress", "Une mise à niveau logicielle est en cours sur le cluster {cluster_name}. État actuel: {upgrade_state}."),
+       ("fr_FR", "upgrade-error", "Une erreur de mise à niveau logicielle s'est produite sur le cluster {cluster_name}. État: {upgrade_state}. Erreur: {error_info}."),
+       ("fr_FR", "upgrade-blocked", "La mise à niveau logicielle sur le cluster {cluster_name} est bloquée. Raison: {blocked_reason}."),
+       ("fr_FR", "upgrade-completed", "La mise à niveau logicielle du cluster {cluster_name} est terminée."),
+
+       ("fr_BE", "subject-upgrade-status", "{status}: état de la mise à niveau logicielle pour le cluster {cluster_name}"),
+       ("fr_BE", "upgrade-in-progress", "Une mise à niveau logicielle est en cours sur le cluster {cluster_name}. État actuel: {upgrade_state}."),
+       ("fr_BE", "upgrade-error", "Une erreur de mise à niveau logicielle s'est produite sur le cluster {cluster_name}. État: {upgrade_state}. Erreur: {error_info}."),
+       ("fr_BE", "upgrade-blocked", "La mise à niveau logicielle sur le cluster {cluster_name} est bloquée. Raison: {blocked_reason}."),
+       ("fr_BE", "upgrade-completed", "La mise à niveau logicielle du cluster {cluster_name} est terminée."),
+
+       ("fr_CA", "subject-upgrade-status", "{status}: état de la mise à niveau logicielle pour le cluster {cluster_name}"),
+       ("fr_CA", "upgrade-in-progress", "Une mise à niveau logicielle est en cours sur le cluster {cluster_name}. État actuel: {upgrade_state}."),
+       ("fr_CA", "upgrade-error", "Une erreur de mise à niveau logicielle s'est produite sur le cluster {cluster_name}. État: {upgrade_state}. Erreur: {error_info}."),
+       ("fr_CA", "upgrade-blocked", "La mise à niveau logicielle sur le cluster {cluster_name} est bloquée. Raison: {blocked_reason}."),
+       ("fr_CA", "upgrade-completed", "La mise à niveau logicielle du cluster {cluster_name} est terminée."),
+
+       ("de_DE", "subject-upgrade-status", "{status}: Software-Upgrade-Status für Cluster {cluster_name}"),
+       ("de_DE", "upgrade-in-progress", "Auf Cluster {cluster_name} wird ein Software-Upgrade durchgeführt. Aktueller Status: {upgrade_state}."),
+       ("de_DE", "upgrade-error", "Auf Cluster {cluster_name} ist ein Software-Upgrade-Fehler aufgetreten. Status: {upgrade_state}. Fehler: {error_info}."),
+       ("de_DE", "upgrade-blocked", "Das Software-Upgrade auf Cluster {cluster_name} ist blockiert. Grund: {blocked_reason}."),
+       ("de_DE", "upgrade-completed", "Software-Upgrade auf Cluster {cluster_name} abgeschlossen."),
+
+       ("de_AT", "subject-upgrade-status", "{status}: Software-Upgrade-Status für Cluster {cluster_name}"),
+       ("de_AT", "upgrade-in-progress", "Auf Cluster {cluster_name} wird ein Software-Upgrade durchgeführt. Aktueller Status: {upgrade_state}."),
+       ("de_AT", "upgrade-error", "Auf Cluster {cluster_name} ist ein Software-Upgrade-Fehler aufgetreten. Status: {upgrade_state}. Fehler: {error_info}."),
+       ("de_AT", "upgrade-blocked", "Das Software-Upgrade auf Cluster {cluster_name} ist blockiert. Grund: {blocked_reason}."),
+       ("de_AT", "upgrade-completed", "Software-Upgrade auf Cluster {cluster_name} abgeschlossen."),
+
+       ("de_CH", "subject-upgrade-status", "{status}: Software-Upgrade-Status für Cluster {cluster_name}"),
+       ("de_CH", "upgrade-in-progress", "Auf Cluster {cluster_name} wird ein Software-Upgrade durchgeführt. Aktueller Status: {upgrade_state}."),
+       ("de_CH", "upgrade-error", "Auf Cluster {cluster_name} ist ein Software-Upgrade-Fehler aufgetreten. Status: {upgrade_state}. Fehler: {error_info}."),
+       ("de_CH", "upgrade-blocked", "Das Software-Upgrade auf Cluster {cluster_name} ist blockiert. Grund: {blocked_reason}."),
+       ("de_CH", "upgrade-completed", "Software-Upgrade auf Cluster {cluster_name} abgeschlossen."),
+
+       ("es_ES", "subject-upgrade-status", "{status}: estado de actualización de software para el clúster {cluster_name}"),
+       ("es_ES", "upgrade-in-progress", "Hay una actualización de software en curso en el clúster {cluster_name}. Estado actual: {upgrade_state}."),
+       ("es_ES", "upgrade-error", "Se produjo un error de actualización de software en el clúster {cluster_name}. Estado: {upgrade_state}. Error: {error_info}."),
+       ("es_ES", "upgrade-blocked", "La actualización de software del clúster {cluster_name} está bloqueada. Motivo: {blocked_reason}."),
+       ("es_ES", "upgrade-completed", "Actualización de software completada en el clúster {cluster_name}."),
+
+       ("it_IT", "subject-upgrade-status", "{status}: stato dell'aggiornamento software per il cluster {cluster_name}"),
+       ("it_IT", "upgrade-in-progress", "È in corso un aggiornamento software sul cluster {cluster_name}. Stato attuale: {upgrade_state}."),
+       ("it_IT", "upgrade-error", "Si è verificato un errore di aggiornamento software sul cluster {cluster_name}. Stato: {upgrade_state}. Errore: {error_info}."),
+       ("it_IT", "upgrade-blocked", "L'aggiornamento software sul cluster {cluster_name} è bloccato. Motivo: {blocked_reason}."),
+       ("it_IT", "upgrade-completed", "Aggiornamento software completato sul cluster {cluster_name}."),
+
+       ("it_CH", "subject-upgrade-status", "{status}: stato dell'aggiornamento software per il cluster {cluster_name}"),
+       ("it_CH", "upgrade-in-progress", "È in corso un aggiornamento software sul cluster {cluster_name}. Stato attuale: {upgrade_state}."),
+       ("it_CH", "upgrade-error", "Si è verificato un errore di aggiornamento software sul cluster {cluster_name}. Stato: {upgrade_state}. Errore: {error_info}."),
+       ("it_CH", "upgrade-blocked", "L'aggiornamento software sul cluster {cluster_name} è bloccato. Motivo: {blocked_reason}."),
+       ("it_CH", "upgrade-completed", "Aggiornamento software completato sul cluster {cluster_name}."),
+
+       ("pt_BR", "subject-upgrade-status", "{status}: status de atualização de software para o cluster {cluster_name}"),
+       ("pt_BR", "upgrade-in-progress", "Uma atualização de software está em andamento no cluster {cluster_name}. Estado atual: {upgrade_state}."),
+       ("pt_BR", "upgrade-error", "Ocorreu um erro de atualização de software no cluster {cluster_name}. Estado: {upgrade_state}. Erro: {error_info}."),
+       ("pt_BR", "upgrade-blocked", "A atualização de software no cluster {cluster_name} está bloqueada. Motivo: {blocked_reason}."),
+       ("pt_BR", "upgrade-completed", "Atualização de software concluída no cluster {cluster_name}."),
+
+       ("pt_PT", "subject-upgrade-status", "{status}: estado da atualização de software para o cluster {cluster_name}"),
+       ("pt_PT", "upgrade-in-progress", "Está em curso uma atualização de software no cluster {cluster_name}. Estado atual: {upgrade_state}."),
+       ("pt_PT", "upgrade-error", "Ocorreu um erro de atualização de software no cluster {cluster_name}. Estado: {upgrade_state}. Erro: {error_info}."),
+       ("pt_PT", "upgrade-blocked", "A atualização de software no cluster {cluster_name} está bloqueada. Motivo: {blocked_reason}."),
+       ("pt_PT", "upgrade-completed", "Atualização de software concluída no cluster {cluster_name}."),
+
+       ("pl_PL", "subject-upgrade-status", "{status}: stan aktualizacji oprogramowania dla klastra {cluster_name}"),
+       ("pl_PL", "upgrade-in-progress", "Na klastrze {cluster_name} trwa aktualizacja oprogramowania. Bieżący stan: {upgrade_state}."),
+       ("pl_PL", "upgrade-error", "Na klastrze {cluster_name} wystąpił błąd aktualizacji oprogramowania. Stan: {upgrade_state}. Błąd: {error_info}."),
+       ("pl_PL", "upgrade-blocked", "Aktualizacja oprogramowania na klastrze {cluster_name} jest zablokowana. Powód: {blocked_reason}."),
+       ("pl_PL", "upgrade-completed", "Aktualizacja oprogramowania na klastrze {cluster_name} zakończona."),
+
+       ("hu_HU", "subject-upgrade-status", "{status}: szoftverfrissítés állapota a(z) {cluster_name} fürtön"),
+       ("hu_HU", "upgrade-in-progress", "Szoftverfrissítés folyamatban van a(z) {cluster_name} fürtön. Jelenlegi állapot: {upgrade_state}."),
+       ("hu_HU", "upgrade-error", "Szoftverfrissítési hiba történt a(z) {cluster_name} fürtön. Állapot: {upgrade_state}. Hiba: {error_info}."),
+       ("hu_HU", "upgrade-blocked", "A(z) {cluster_name} fürt szoftverfrissítése blokkolva van. Ok: {blocked_reason}."),
+       ("hu_HU", "upgrade-completed", "Szoftverfrissítés befejeződött a(z) {cluster_name} fürtön."),
+
+       ("sk_SK", "subject-upgrade-status", "{status}: stav aktualizácie softvéru pre klaster {cluster_name}"),
+       ("sk_SK", "upgrade-in-progress", "Na klastri {cluster_name} prebieha aktualizácia softvéru. Aktuálny stav: {upgrade_state}."),
+       ("sk_SK", "upgrade-error", "Na klastri {cluster_name} sa vyskytla chyba aktualizácie softvéru. Stav: {upgrade_state}. Chyba: {error_info}."),
+       ("sk_SK", "upgrade-blocked", "Aktualizácia softvéru na klastri {cluster_name} je zablokovaná. Dôvod: {blocked_reason}."),
+       ("sk_SK", "upgrade-completed", "Aktualizácia softvéru na klastri {cluster_name} dokončená."),
+
+       ("ja_JP", "subject-upgrade-status", "{status}: クラスター {cluster_name} のソフトウェアアップグレードの状態"),
+       ("ja_JP", "upgrade-in-progress", "クラスター {cluster_name} でソフトウェアアップグレードが進行中です。現在の状態: {upgrade_state}。"),
+       ("ja_JP", "upgrade-error", "クラスター {cluster_name} でソフトウェアアップグレードエラーが発生しました。状態: {upgrade_state}。エラー: {error_info}。"),
+       ("ja_JP", "upgrade-blocked", "クラスター {cluster_name} のソフトウェアアップグレードがブロックされています。理由: {blocked_reason}。"),
+       ("ja_JP", "upgrade-completed", "クラスター {cluster_name} のソフトウェアアップグレードが完了しました。"),
+
+       ("ko_KR", "subject-upgrade-status", "{status}: 클러스터 {cluster_name}의 소프트웨어 업그레이드 상태"),
+       ("ko_KR", "upgrade-in-progress", "클러스터 {cluster_name}에서 소프트웨어 업그레이드가 진행 중입니다. 현재 상태: {upgrade_state}."),
+       ("ko_KR", "upgrade-error", "클러스터 {cluster_name}에서 소프트웨어 업그레이드 오류가 발생했습니다. 상태: {upgrade_state}. 오류: {error_info}."),
+       ("ko_KR", "upgrade-blocked", "클러스터 {cluster_name}의 소프트웨어 업그레이드가 차단되었습니다. 이유: {blocked_reason}."),
+       ("ko_KR", "upgrade-completed", "클러스터 {cluster_name}의 소프트웨어 업그레이드가 완료되었습니다."),
+
+       ("zh_TW", "subject-upgrade-status", "{status}: 叢集 {cluster_name} 的軟體升級狀態"),
+       ("zh_TW", "upgrade-in-progress", "叢集 {cluster_name} 正在進行軟體升級。目前狀態: {upgrade_state}。"),
+       ("zh_TW", "upgrade-error", "叢集 {cluster_name} 發生軟體升級錯誤。狀態: {upgrade_state}。錯誤: {error_info}。"),
+       ("zh_TW", "upgrade-blocked", "叢集 {cluster_name} 的軟體升級已遭封鎖。原因: {blocked_reason}。"),
+       ("zh_TW", "upgrade-completed", "叢集 {cluster_name} 的軟體升級已完成。"),
+
+       ("tr_TR", "subject-upgrade-status", "{status}: {cluster_name} kümesi için yazılım yükseltme durumu"),
+       ("tr_TR", "upgrade-in-progress", "{cluster_name} kümesinde yazılım yükseltmesi devam ediyor. Mevcut durum: {upgrade_state}."),
+       ("tr_TR", "upgrade-error", "{cluster_name} kümesinde yazılım yükseltme hatası oluştu. Durum: {upgrade_state}. Hata: {error_info}."),
+       ("tr_TR", "upgrade-blocked", "{cluster_name} kümesindeki yazılım yükseltmesi engellendi. Neden: {blocked_reason}."),
+       ("tr_TR", "upgrade-completed", "{cluster_name} kümesinde yazılım yükseltmesi tamamlandı.");

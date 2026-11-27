@@ -1,0 +1,104 @@
+use alerts;
+
+# Data protection translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-protection-status", "{status}: data protection for cluster {cluster_name}"),
+       ("en_GB", "protection-node-failures-exhausted", "Cluster {cluster_name} cannot tolerate any additional node failures. Remaining node failure tolerance: {remaining_node_failures}. Remaining drive failure tolerance: {remaining_drive_failures}."),
+       ("en_GB", "protection-drive-failures-exhausted", "Cluster {cluster_name} cannot tolerate any additional drive failures. Remaining node failure tolerance: {remaining_node_failures}. Remaining drive failure tolerance: {remaining_drive_failures}."),
+       ("en_GB", "protection-status-recovered", "Cluster {cluster_name} data protection has been restored. Node failure tolerance: {remaining_node_failures}. Drive failure tolerance: {remaining_drive_failures}."),
+
+       ("en_US", "subject-protection-status", "{status}: data protection for cluster {cluster_name}"),
+       ("en_US", "protection-node-failures-exhausted", "Cluster {cluster_name} cannot tolerate any additional node failures. Remaining node failure tolerance: {remaining_node_failures}. Remaining drive failure tolerance: {remaining_drive_failures}."),
+       ("en_US", "protection-drive-failures-exhausted", "Cluster {cluster_name} cannot tolerate any additional drive failures. Remaining node failure tolerance: {remaining_node_failures}. Remaining drive failure tolerance: {remaining_drive_failures}."),
+       ("en_US", "protection-status-recovered", "Cluster {cluster_name} data protection has been restored. Node failure tolerance: {remaining_node_failures}. Drive failure tolerance: {remaining_drive_failures}."),
+
+       ("fr_FR", "subject-protection-status", "{status}: protection des données pour le cluster {cluster_name}"),
+       ("fr_FR", "protection-node-failures-exhausted", "Le cluster {cluster_name} ne peut tolérer aucune défaillance de nœud supplémentaire. Tolérance aux défaillances de nœuds restante: {remaining_node_failures}. Tolérance aux défaillances de disques restante: {remaining_drive_failures}."),
+       ("fr_FR", "protection-drive-failures-exhausted", "Le cluster {cluster_name} ne peut tolérer aucune défaillance de disque supplémentaire. Tolérance aux défaillances de nœuds restante: {remaining_node_failures}. Tolérance aux défaillances de disques restante: {remaining_drive_failures}."),
+       ("fr_FR", "protection-status-recovered", "La protection des données du cluster {cluster_name} a été restaurée. Tolérance aux défaillances de nœuds: {remaining_node_failures}. Tolérance aux défaillances de disques: {remaining_drive_failures}."),
+
+       ("fr_BE", "subject-protection-status", "{status}: protection des données pour le cluster {cluster_name}"),
+       ("fr_BE", "protection-node-failures-exhausted", "Le cluster {cluster_name} ne peut tolérer aucune défaillance de nœud supplémentaire. Tolérance aux défaillances de nœuds restante: {remaining_node_failures}. Tolérance aux défaillances de disques restante: {remaining_drive_failures}."),
+       ("fr_BE", "protection-drive-failures-exhausted", "Le cluster {cluster_name} ne peut tolérer aucune défaillance de disque supplémentaire. Tolérance aux défaillances de nœuds restante: {remaining_node_failures}. Tolérance aux défaillances de disques restante: {remaining_drive_failures}."),
+       ("fr_BE", "protection-status-recovered", "La protection des données du cluster {cluster_name} a été restaurée. Tolérance aux défaillances de nœuds: {remaining_node_failures}. Tolérance aux défaillances de disques: {remaining_drive_failures}."),
+
+       ("fr_CA", "subject-protection-status", "{status}: protection des données pour le cluster {cluster_name}"),
+       ("fr_CA", "protection-node-failures-exhausted", "Le cluster {cluster_name} ne peut tolérer aucune défaillance de nœud supplémentaire. Tolérance aux défaillances de nœuds restante: {remaining_node_failures}. Tolérance aux défaillances de disques restante: {remaining_drive_failures}."),
+       ("fr_CA", "protection-drive-failures-exhausted", "Le cluster {cluster_name} ne peut tolérer aucune défaillance de disque supplémentaire. Tolérance aux défaillances de nœuds restante: {remaining_node_failures}. Tolérance aux défaillances de disques restante: {remaining_drive_failures}."),
+       ("fr_CA", "protection-status-recovered", "La protection des données du cluster {cluster_name} a été restaurée. Tolérance aux défaillances de nœuds: {remaining_node_failures}. Tolérance aux défaillances de disques: {remaining_drive_failures}."),
+
+       ("de_DE", "subject-protection-status", "{status}: Datenschutz für Cluster {cluster_name}"),
+       ("de_DE", "protection-node-failures-exhausted", "Cluster {cluster_name} kann keine weiteren Knotenausfälle tolerieren. Verbleibende Knotenausfalltoleranz: {remaining_node_failures}. Verbleibende Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+       ("de_DE", "protection-drive-failures-exhausted", "Cluster {cluster_name} kann keine weiteren Laufwerkausfälle tolerieren. Verbleibende Knotenausfalltoleranz: {remaining_node_failures}. Verbleibende Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+       ("de_DE", "protection-status-recovered", "Der Datenschutz von Cluster {cluster_name} wurde wiederhergestellt. Knotenausfalltoleranz: {remaining_node_failures}. Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+
+       ("de_AT", "subject-protection-status", "{status}: Datenschutz für Cluster {cluster_name}"),
+       ("de_AT", "protection-node-failures-exhausted", "Cluster {cluster_name} kann keine weiteren Knotenausfälle tolerieren. Verbleibende Knotenausfalltoleranz: {remaining_node_failures}. Verbleibende Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+       ("de_AT", "protection-drive-failures-exhausted", "Cluster {cluster_name} kann keine weiteren Laufwerkausfälle tolerieren. Verbleibende Knotenausfalltoleranz: {remaining_node_failures}. Verbleibende Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+       ("de_AT", "protection-status-recovered", "Der Datenschutz von Cluster {cluster_name} wurde wiederhergestellt. Knotenausfalltoleranz: {remaining_node_failures}. Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+
+       ("de_CH", "subject-protection-status", "{status}: Datenschutz für Cluster {cluster_name}"),
+       ("de_CH", "protection-node-failures-exhausted", "Cluster {cluster_name} kann keine weiteren Knotenausfälle tolerieren. Verbleibende Knotenausfalltoleranz: {remaining_node_failures}. Verbleibende Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+       ("de_CH", "protection-drive-failures-exhausted", "Cluster {cluster_name} kann keine weiteren Laufwerkausfälle tolerieren. Verbleibende Knotenausfalltoleranz: {remaining_node_failures}. Verbleibende Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+       ("de_CH", "protection-status-recovered", "Der Datenschutz von Cluster {cluster_name} wurde wiederhergestellt. Knotenausfalltoleranz: {remaining_node_failures}. Laufwerkausfalltoleranz: {remaining_drive_failures}."),
+
+       ("es_ES", "subject-protection-status", "{status}: protección de datos para el clúster {cluster_name}"),
+       ("es_ES", "protection-node-failures-exhausted", "El clúster {cluster_name} no puede tolerar más fallos de nodo. Tolerancia de fallos de nodo restante: {remaining_node_failures}. Tolerancia de fallos de disco restante: {remaining_drive_failures}."),
+       ("es_ES", "protection-drive-failures-exhausted", "El clúster {cluster_name} no puede tolerar más fallos de disco. Tolerancia de fallos de nodo restante: {remaining_node_failures}. Tolerancia de fallos de disco restante: {remaining_drive_failures}."),
+       ("es_ES", "protection-status-recovered", "La protección de datos del clúster {cluster_name} se ha restaurado. Tolerancia de fallos de nodo: {remaining_node_failures}. Tolerancia de fallos de disco: {remaining_drive_failures}."),
+
+       ("it_IT", "subject-protection-status", "{status}: protezione dei dati per il cluster {cluster_name}"),
+       ("it_IT", "protection-node-failures-exhausted", "Il cluster {cluster_name} non può tollerare ulteriori guasti ai nodi. Tolleranza ai guasti dei nodi rimanente: {remaining_node_failures}. Tolleranza ai guasti dei dischi rimanente: {remaining_drive_failures}."),
+       ("it_IT", "protection-drive-failures-exhausted", "Il cluster {cluster_name} non può tollerare ulteriori guasti ai dischi. Tolleranza ai guasti dei nodi rimanente: {remaining_node_failures}. Tolleranza ai guasti dei dischi rimanente: {remaining_drive_failures}."),
+       ("it_IT", "protection-status-recovered", "La protezione dei dati del cluster {cluster_name} è stata ripristinata. Tolleranza ai guasti dei nodi: {remaining_node_failures}. Tolleranza ai guasti dei dischi: {remaining_drive_failures}."),
+
+       ("it_CH", "subject-protection-status", "{status}: protezione dei dati per il cluster {cluster_name}"),
+       ("it_CH", "protection-node-failures-exhausted", "Il cluster {cluster_name} non può tollerare ulteriori guasti ai nodi. Tolleranza ai guasti dei nodi rimanente: {remaining_node_failures}. Tolleranza ai guasti dei dischi rimanente: {remaining_drive_failures}."),
+       ("it_CH", "protection-drive-failures-exhausted", "Il cluster {cluster_name} non può tollerare ulteriori guasti ai dischi. Tolleranza ai guasti dei nodi rimanente: {remaining_node_failures}. Tolleranza ai guasti dei dischi rimanente: {remaining_drive_failures}."),
+       ("it_CH", "protection-status-recovered", "La protezione dei dati del cluster {cluster_name} è stata ripristinata. Tolleranza ai guasti dei nodi: {remaining_node_failures}. Tolleranza ai guasti dei dischi: {remaining_drive_failures}."),
+
+       ("pt_BR", "subject-protection-status", "{status}: proteção de dados para o cluster {cluster_name}"),
+       ("pt_BR", "protection-node-failures-exhausted", "O cluster {cluster_name} não pode tolerar mais falhas de nó. Tolerância a falhas de nó restante: {remaining_node_failures}. Tolerância a falhas de disco restante: {remaining_drive_failures}."),
+       ("pt_BR", "protection-drive-failures-exhausted", "O cluster {cluster_name} não pode tolerar mais falhas de disco. Tolerância a falhas de nó restante: {remaining_node_failures}. Tolerância a falhas de disco restante: {remaining_drive_failures}."),
+       ("pt_BR", "protection-status-recovered", "A proteção de dados do cluster {cluster_name} foi restaurada. Tolerância a falhas de nó: {remaining_node_failures}. Tolerância a falhas de disco: {remaining_drive_failures}."),
+
+       ("pt_PT", "subject-protection-status", "{status}: proteção de dados para o cluster {cluster_name}"),
+       ("pt_PT", "protection-node-failures-exhausted", "O cluster {cluster_name} não pode tolerar mais falhas de nó. Tolerância a falhas de nó restante: {remaining_node_failures}. Tolerância a falhas de disco restante: {remaining_drive_failures}."),
+       ("pt_PT", "protection-drive-failures-exhausted", "O cluster {cluster_name} não pode tolerar mais falhas de disco. Tolerância a falhas de nó restante: {remaining_node_failures}. Tolerância a falhas de disco restante: {remaining_drive_failures}."),
+       ("pt_PT", "protection-status-recovered", "A proteção de dados do cluster {cluster_name} foi restaurada. Tolerância a falhas de nó: {remaining_node_failures}. Tolerância a falhas de disco: {remaining_drive_failures}."),
+
+       ("pl_PL", "subject-protection-status", "{status}: ochrona danych dla klastra {cluster_name}"),
+       ("pl_PL", "protection-node-failures-exhausted", "Klaster {cluster_name} nie może tolerować żadnych dodatkowych awarii węzłów. Pozostała tolerancja awarii węzłów: {remaining_node_failures}. Pozostała tolerancja awarii dysków: {remaining_drive_failures}."),
+       ("pl_PL", "protection-drive-failures-exhausted", "Klaster {cluster_name} nie może tolerować żadnych dodatkowych awarii dysków. Pozostała tolerancja awarii węzłów: {remaining_node_failures}. Pozostała tolerancja awarii dysków: {remaining_drive_failures}."),
+       ("pl_PL", "protection-status-recovered", "Ochrona danych klastra {cluster_name} została przywrócona. Tolerancja awarii węzłów: {remaining_node_failures}. Tolerancja awarii dysków: {remaining_drive_failures}."),
+
+       ("hu_HU", "subject-protection-status", "{status}: adatvédelem a(z) {cluster_name} fürtön"),
+       ("hu_HU", "protection-node-failures-exhausted", "A(z) {cluster_name} fürt nem tolerálhat további csomópontkimaradásokat. Fennmaradó csomópontkimaradás-tűrés: {remaining_node_failures}. Fennmaradó lemezkimaradás-tűrés: {remaining_drive_failures}."),
+       ("hu_HU", "protection-drive-failures-exhausted", "A(z) {cluster_name} fürt nem tolerálhat további lemezkimaradásokat. Fennmaradó csomópontkimaradás-tűrés: {remaining_node_failures}. Fennmaradó lemezkimaradás-tűrés: {remaining_drive_failures}."),
+       ("hu_HU", "protection-status-recovered", "A(z) {cluster_name} fürt adatvédelme visszaállt. Csomópontkimaradás-tűrés: {remaining_node_failures}. Lemezkimaradás-tűrés: {remaining_drive_failures}."),
+
+       ("sk_SK", "subject-protection-status", "{status}: ochrana dát pre klaster {cluster_name}"),
+       ("sk_SK", "protection-node-failures-exhausted", "Klaster {cluster_name} nemôže tolerovať žiadne ďalšie zlyhania uzlov. Zostávajúca tolerancia zlyhaní uzlov: {remaining_node_failures}. Zostávajúca tolerancia zlyhaní diskov: {remaining_drive_failures}."),
+       ("sk_SK", "protection-drive-failures-exhausted", "Klaster {cluster_name} nemôže tolerovať žiadne ďalšie zlyhania diskov. Zostávajúca tolerancia zlyhaní uzlov: {remaining_node_failures}. Zostávajúca tolerancia zlyhaní diskov: {remaining_drive_failures}."),
+       ("sk_SK", "protection-status-recovered", "Ochrana dát klastra {cluster_name} bola obnovená. Tolerancia zlyhaní uzlov: {remaining_node_failures}. Tolerancia zlyhaní diskov: {remaining_drive_failures}."),
+
+       ("ja_JP", "subject-protection-status", "{status}: クラスター {cluster_name} のデータ保護"),
+       ("ja_JP", "protection-node-failures-exhausted", "クラスター {cluster_name} はこれ以上のノード障害を許容できません。残りのノード障害許容数: {remaining_node_failures}。残りのドライブ障害許容数: {remaining_drive_failures}。"),
+       ("ja_JP", "protection-drive-failures-exhausted", "クラスター {cluster_name} はこれ以上のドライブ障害を許容できません。残りのノード障害許容数: {remaining_node_failures}。残りのドライブ障害許容数: {remaining_drive_failures}。"),
+       ("ja_JP", "protection-status-recovered", "クラスター {cluster_name} のデータ保護が復元されました。ノード障害許容数: {remaining_node_failures}。ドライブ障害許容数: {remaining_drive_failures}。"),
+
+       ("ko_KR", "subject-protection-status", "{status}: 클러스터 {cluster_name}의 데이터 보호"),
+       ("ko_KR", "protection-node-failures-exhausted", "클러스터 {cluster_name}은 더 이상 노드 장애를 허용할 수 없습니다. 남은 노드 장애 허용 수: {remaining_node_failures}. 남은 드라이브 장애 허용 수: {remaining_drive_failures}."),
+       ("ko_KR", "protection-drive-failures-exhausted", "클러스터 {cluster_name}은 더 이상 드라이브 장애를 허용할 수 없습니다. 남은 노드 장애 허용 수: {remaining_node_failures}. 남은 드라이브 장애 허용 수: {remaining_drive_failures}."),
+       ("ko_KR", "protection-status-recovered", "클러스터 {cluster_name}의 데이터 보호가 복원되었습니다. 노드 장애 허용 수: {remaining_node_failures}. 드라이브 장애 허용 수: {remaining_drive_failures}."),
+
+       ("zh_TW", "subject-protection-status", "{status}: 叢集 {cluster_name} 的資料保護"),
+       ("zh_TW", "protection-node-failures-exhausted", "叢集 {cluster_name} 無法再承受任何節點故障。剩餘節點故障容忍度: {remaining_node_failures}。剩餘磁碟故障容忍度: {remaining_drive_failures}。"),
+       ("zh_TW", "protection-drive-failures-exhausted", "叢集 {cluster_name} 無法再承受任何磁碟故障。剩餘節點故障容忍度: {remaining_node_failures}。剩餘磁碟故障容忍度: {remaining_drive_failures}。"),
+       ("zh_TW", "protection-status-recovered", "叢集 {cluster_name} 的資料保護已恢復。節點故障容忍度: {remaining_node_failures}。磁碟故障容忍度: {remaining_drive_failures}。"),
+
+       ("tr_TR", "subject-protection-status", "{status}: {cluster_name} kümesi için veri koruma"),
+       ("tr_TR", "protection-node-failures-exhausted", "{cluster_name} kümesi artık ek düğüm arızalarını tolere edemiyor. Kalan düğüm arızası toleransı: {remaining_node_failures}. Kalan sürücü arızası toleransı: {remaining_drive_failures}."),
+       ("tr_TR", "protection-drive-failures-exhausted", "{cluster_name} kümesi artık ek sürücü arızalarını tolere edemiyor. Kalan düğüm arızası toleransı: {remaining_node_failures}. Kalan sürücü arızası toleransı: {remaining_drive_failures}."),
+       ("tr_TR", "protection-status-recovered", "{cluster_name} kümesinin veri koruması geri yüklendi. Düğüm arızası toleransı: {remaining_node_failures}. Sürücü arızası toleransı: {remaining_drive_failures}.");

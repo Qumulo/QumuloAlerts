@@ -1,0 +1,104 @@
+use alerts;
+
+# LDAP status translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-ldap-status", "{status}: LDAP status for cluster {cluster_name}"),
+       ("en_GB", "ldap-sustained-error", "LDAP is experiencing sustained errors on cluster {cluster_name}. Affected nodes: {affected_nodes}. Bind domain: {bind_domain}."),
+       ("en_GB", "ldap-intermittent-error", "LDAP is experiencing intermittent errors on cluster {cluster_name}. Affected nodes: {affected_nodes}. Bind domain: {bind_domain}."),
+       ("en_GB", "ldap-status-recovered", "LDAP has recovered on cluster {cluster_name}. All nodes report no recent errors."),
+
+       ("en_US", "subject-ldap-status", "{status}: LDAP status for cluster {cluster_name}"),
+       ("en_US", "ldap-sustained-error", "LDAP is experiencing sustained errors on cluster {cluster_name}. Affected nodes: {affected_nodes}. Bind domain: {bind_domain}."),
+       ("en_US", "ldap-intermittent-error", "LDAP is experiencing intermittent errors on cluster {cluster_name}. Affected nodes: {affected_nodes}. Bind domain: {bind_domain}."),
+       ("en_US", "ldap-status-recovered", "LDAP has recovered on cluster {cluster_name}. All nodes report no recent errors."),
+
+       ("fr_FR", "subject-ldap-status", "{status}: état LDAP pour le cluster {cluster_name}"),
+       ("fr_FR", "ldap-sustained-error", "Le service LDAP rencontre des erreurs persistantes sur le cluster {cluster_name}. Nœuds affectés: {affected_nodes}. Domaine de liaison: {bind_domain}."),
+       ("fr_FR", "ldap-intermittent-error", "Le service LDAP rencontre des erreurs intermittentes sur le cluster {cluster_name}. Nœuds affectés: {affected_nodes}. Domaine de liaison: {bind_domain}."),
+       ("fr_FR", "ldap-status-recovered", "Le service LDAP a récupéré sur le cluster {cluster_name}. Tous les nœuds signalent l'absence d'erreurs récentes."),
+
+       ("fr_BE", "subject-ldap-status", "{status}: état LDAP pour le cluster {cluster_name}"),
+       ("fr_BE", "ldap-sustained-error", "Le service LDAP rencontre des erreurs persistantes sur le cluster {cluster_name}. Nœuds affectés: {affected_nodes}. Domaine de liaison: {bind_domain}."),
+       ("fr_BE", "ldap-intermittent-error", "Le service LDAP rencontre des erreurs intermittentes sur le cluster {cluster_name}. Nœuds affectés: {affected_nodes}. Domaine de liaison: {bind_domain}."),
+       ("fr_BE", "ldap-status-recovered", "Le service LDAP a récupéré sur le cluster {cluster_name}. Tous les nœuds signalent l'absence d'erreurs récentes."),
+
+       ("fr_CA", "subject-ldap-status", "{status}: état LDAP pour le cluster {cluster_name}"),
+       ("fr_CA", "ldap-sustained-error", "Le service LDAP rencontre des erreurs persistantes sur le cluster {cluster_name}. Nœuds affectés: {affected_nodes}. Domaine de liaison: {bind_domain}."),
+       ("fr_CA", "ldap-intermittent-error", "Le service LDAP rencontre des erreurs intermittentes sur le cluster {cluster_name}. Nœuds affectés: {affected_nodes}. Domaine de liaison: {bind_domain}."),
+       ("fr_CA", "ldap-status-recovered", "Le service LDAP a récupéré sur le cluster {cluster_name}. Tous les nœuds signalent l'absence d'erreurs récentes."),
+
+       ("de_DE", "subject-ldap-status", "{status}: LDAP-Status für Cluster {cluster_name}"),
+       ("de_DE", "ldap-sustained-error", "LDAP verzeichnet anhaltende Fehler auf Cluster {cluster_name}. Betroffene Knoten: {affected_nodes}. Bind-Domäne: {bind_domain}."),
+       ("de_DE", "ldap-intermittent-error", "LDAP verzeichnet gelegentliche Fehler auf Cluster {cluster_name}. Betroffene Knoten: {affected_nodes}. Bind-Domäne: {bind_domain}."),
+       ("de_DE", "ldap-status-recovered", "LDAP wurde auf Cluster {cluster_name} wiederhergestellt. Alle Knoten melden keine aktuellen Fehler."),
+
+       ("de_AT", "subject-ldap-status", "{status}: LDAP-Status für Cluster {cluster_name}"),
+       ("de_AT", "ldap-sustained-error", "LDAP verzeichnet anhaltende Fehler auf Cluster {cluster_name}. Betroffene Knoten: {affected_nodes}. Bind-Domäne: {bind_domain}."),
+       ("de_AT", "ldap-intermittent-error", "LDAP verzeichnet gelegentliche Fehler auf Cluster {cluster_name}. Betroffene Knoten: {affected_nodes}. Bind-Domäne: {bind_domain}."),
+       ("de_AT", "ldap-status-recovered", "LDAP wurde auf Cluster {cluster_name} wiederhergestellt. Alle Knoten melden keine aktuellen Fehler."),
+
+       ("de_CH", "subject-ldap-status", "{status}: LDAP-Status für Cluster {cluster_name}"),
+       ("de_CH", "ldap-sustained-error", "LDAP verzeichnet anhaltende Fehler auf Cluster {cluster_name}. Betroffene Knoten: {affected_nodes}. Bind-Domäne: {bind_domain}."),
+       ("de_CH", "ldap-intermittent-error", "LDAP verzeichnet gelegentliche Fehler auf Cluster {cluster_name}. Betroffene Knoten: {affected_nodes}. Bind-Domäne: {bind_domain}."),
+       ("de_CH", "ldap-status-recovered", "LDAP wurde auf Cluster {cluster_name} wiederhergestellt. Alle Knoten melden keine aktuellen Fehler."),
+
+       ("es_ES", "subject-ldap-status", "{status}: estado LDAP para el clúster {cluster_name}"),
+       ("es_ES", "ldap-sustained-error", "LDAP experimenta errores sostenidos en el clúster {cluster_name}. Nodos afectados: {affected_nodes}. Dominio de enlace: {bind_domain}."),
+       ("es_ES", "ldap-intermittent-error", "LDAP experimenta errores intermitentes en el clúster {cluster_name}. Nodos afectados: {affected_nodes}. Dominio de enlace: {bind_domain}."),
+       ("es_ES", "ldap-status-recovered", "LDAP se ha recuperado en el clúster {cluster_name}. Todos los nodos informan de que no hay errores recientes."),
+
+       ("it_IT", "subject-ldap-status", "{status}: stato LDAP per il cluster {cluster_name}"),
+       ("it_IT", "ldap-sustained-error", "LDAP sta riscontrando errori persistenti sul cluster {cluster_name}. Nodi interessati: {affected_nodes}. Dominio di bind: {bind_domain}."),
+       ("it_IT", "ldap-intermittent-error", "LDAP sta riscontrando errori intermittenti sul cluster {cluster_name}. Nodi interessati: {affected_nodes}. Dominio di bind: {bind_domain}."),
+       ("it_IT", "ldap-status-recovered", "LDAP si è ripristinato sul cluster {cluster_name}. Tutti i nodi non riportano errori recenti."),
+
+       ("it_CH", "subject-ldap-status", "{status}: stato LDAP per il cluster {cluster_name}"),
+       ("it_CH", "ldap-sustained-error", "LDAP sta riscontrando errori persistenti sul cluster {cluster_name}. Nodi interessati: {affected_nodes}. Dominio di bind: {bind_domain}."),
+       ("it_CH", "ldap-intermittent-error", "LDAP sta riscontrando errori intermittenti sul cluster {cluster_name}. Nodi interessati: {affected_nodes}. Dominio di bind: {bind_domain}."),
+       ("it_CH", "ldap-status-recovered", "LDAP si è ripristinato sul cluster {cluster_name}. Tutti i nodi non riportano errori recenti."),
+
+       ("pt_BR", "subject-ldap-status", "{status}: status LDAP para o cluster {cluster_name}"),
+       ("pt_BR", "ldap-sustained-error", "O LDAP está enfrentando erros persistentes no cluster {cluster_name}. Nós afetados: {affected_nodes}. Domínio de ligação: {bind_domain}."),
+       ("pt_BR", "ldap-intermittent-error", "O LDAP está enfrentando erros intermitentes no cluster {cluster_name}. Nós afetados: {affected_nodes}. Domínio de ligação: {bind_domain}."),
+       ("pt_BR", "ldap-status-recovered", "O LDAP foi recuperado no cluster {cluster_name}. Todos os nós relatam nenhum erro recente."),
+
+       ("pt_PT", "subject-ldap-status", "{status}: estado LDAP para o cluster {cluster_name}"),
+       ("pt_PT", "ldap-sustained-error", "O LDAP está a registar erros persistentes no cluster {cluster_name}. Nós afetados: {affected_nodes}. Domínio de ligação: {bind_domain}."),
+       ("pt_PT", "ldap-intermittent-error", "O LDAP está a registar erros intermitentes no cluster {cluster_name}. Nós afetados: {affected_nodes}. Domínio de ligação: {bind_domain}."),
+       ("pt_PT", "ldap-status-recovered", "O LDAP foi recuperado no cluster {cluster_name}. Todos os nós indicam que não há erros recentes."),
+
+       ("pl_PL", "subject-ldap-status", "{status}: stan LDAP dla klastra {cluster_name}"),
+       ("pl_PL", "ldap-sustained-error", "LDAP napotyka stałe błędy w klastrze {cluster_name}. Dotknięte węzły: {affected_nodes}. Domena powiązania: {bind_domain}."),
+       ("pl_PL", "ldap-intermittent-error", "LDAP napotyka sporadyczne błędy w klastrze {cluster_name}. Dotknięte węzły: {affected_nodes}. Domena powiązania: {bind_domain}."),
+       ("pl_PL", "ldap-status-recovered", "LDAP w klastrze {cluster_name} odzyskał sprawność. Wszystkie węzły zgłaszają brak ostatnich błędów."),
+
+       ("hu_HU", "subject-ldap-status", "{status}: LDAP állapota a(z) {cluster_name} fürtön"),
+       ("hu_HU", "ldap-sustained-error", "Az LDAP tartós hibákat tapasztal a(z) {cluster_name} fürtön. Érintett csomópontok: {affected_nodes}. Kötési tartomány: {bind_domain}."),
+       ("hu_HU", "ldap-intermittent-error", "Az LDAP időszakos hibákat tapasztal a(z) {cluster_name} fürtön. Érintett csomópontok: {affected_nodes}. Kötési tartomány: {bind_domain}."),
+       ("hu_HU", "ldap-status-recovered", "Az LDAP helyreállt a(z) {cluster_name} fürtön. Minden csomópont azt jelenti, hogy nincsenek közelmúltbeli hibák."),
+
+       ("sk_SK", "subject-ldap-status", "{status}: stav LDAP pre klaster {cluster_name}"),
+       ("sk_SK", "ldap-sustained-error", "LDAP zaznamenáva trvalé chyby na klastri {cluster_name}. Postihnuté uzly: {affected_nodes}. Pripojovacie doménové meno: {bind_domain}."),
+       ("sk_SK", "ldap-intermittent-error", "LDAP zaznamenáva prerušované chyby na klastri {cluster_name}. Postihnuté uzly: {affected_nodes}. Pripojovacie doménové meno: {bind_domain}."),
+       ("sk_SK", "ldap-status-recovered", "LDAP sa na klastri {cluster_name} zotavil. Všetky uzly hlásia žiadne nedávne chyby."),
+
+       ("ja_JP", "subject-ldap-status", "{status}: クラスター {cluster_name} の LDAP 状態"),
+       ("ja_JP", "ldap-sustained-error", "クラスター {cluster_name} で LDAP が継続的なエラーを起こしています。影響を受けるノード: {affected_nodes}。バインドドメイン: {bind_domain}。"),
+       ("ja_JP", "ldap-intermittent-error", "クラスター {cluster_name} で LDAP が断続的なエラーを起こしています。影響を受けるノード: {affected_nodes}。バインドドメイン: {bind_domain}。"),
+       ("ja_JP", "ldap-status-recovered", "クラスター {cluster_name} で LDAP が回復しました。すべてのノードで最近のエラーなしと報告されています。"),
+
+       ("ko_KR", "subject-ldap-status", "{status}: 클러스터 {cluster_name}의 LDAP 상태"),
+       ("ko_KR", "ldap-sustained-error", "클러스터 {cluster_name}에서 LDAP가 지속적인 오류를 경험하고 있습니다. 영향 받은 노드: {affected_nodes}. 바인드 도메인: {bind_domain}."),
+       ("ko_KR", "ldap-intermittent-error", "클러스터 {cluster_name}에서 LDAP가 간헐적인 오류를 경험하고 있습니다. 영향 받은 노드: {affected_nodes}. 바인드 도메인: {bind_domain}."),
+       ("ko_KR", "ldap-status-recovered", "클러스터 {cluster_name}에서 LDAP가 복구되었습니다. 모든 노드가 최근 오류 없음을 보고합니다."),
+
+       ("zh_TW", "subject-ldap-status", "{status}: 叢集 {cluster_name} 的 LDAP 狀態"),
+       ("zh_TW", "ldap-sustained-error", "叢集 {cluster_name} 的 LDAP 持續發生錯誤。受影響的節點: {affected_nodes}。繫結網域: {bind_domain}。"),
+       ("zh_TW", "ldap-intermittent-error", "叢集 {cluster_name} 的 LDAP 間歇性發生錯誤。受影響的節點: {affected_nodes}。繫結網域: {bind_domain}。"),
+       ("zh_TW", "ldap-status-recovered", "叢集 {cluster_name} 的 LDAP 已恢復。所有節點均報告沒有最近的錯誤。"),
+
+       ("tr_TR", "subject-ldap-status", "{status}: {cluster_name} kümesi için LDAP durumu"),
+       ("tr_TR", "ldap-sustained-error", "{cluster_name} kümesinde LDAP sürekli hatalar yaşıyor. Etkilenen düğümler: {affected_nodes}. Bağlama etki alanı: {bind_domain}."),
+       ("tr_TR", "ldap-intermittent-error", "{cluster_name} kümesinde LDAP aralıklı hatalar yaşıyor. Etkilenen düğümler: {affected_nodes}. Bağlama etki alanı: {bind_domain}."),
+       ("tr_TR", "ldap-status-recovered", "{cluster_name} kümesinde LDAP kurtarıldı. Tüm düğümler son hata bulunmadığını bildiriyor.");

@@ -1,0 +1,10 @@
+-- Add custom email subject and body template columns to quota tables.
+-- NULL means use the standard translated template; a non-null value overrides both
+-- subject and/or body for email notifications only.
+
+ALTER TABLE quotas       ADD COLUMN IF NOT EXISTS custom_email_subject TEXT NULL;
+ALTER TABLE quotas       ADD COLUMN IF NOT EXISTS custom_email_body    TEXT NULL;
+ALTER TABLE softquotas   ADD COLUMN IF NOT EXISTS custom_email_subject TEXT NULL;
+ALTER TABLE softquotas   ADD COLUMN IF NOT EXISTS custom_email_body    TEXT NULL;
+ALTER TABLE defaultquota ADD COLUMN IF NOT EXISTS custom_email_subject TEXT NULL;
+ALTER TABLE defaultquota ADD COLUMN IF NOT EXISTS custom_email_body    TEXT NULL;

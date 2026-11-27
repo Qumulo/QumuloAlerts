@@ -1,0 +1,104 @@
+use alerts;
+
+# Node replacement translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-node-replacement", "{status}: node replacement for cluster {cluster_name}"),
+       ("en_GB", "node-replacement-scheduled", "Node replacement is scheduled for cluster {cluster_name}. Nodes pending replacement: {nodes_to_replace}."),
+       ("en_GB", "node-replacement-in-progress", "Node replacement is in progress on cluster {cluster_name}. Nodes being replaced: {nodes_in_progress}."),
+       ("en_GB", "node-replacement-recovered", "Node replacement has completed on cluster {cluster_name}. No nodes are pending replacement."),
+
+       ("en_US", "subject-node-replacement", "{status}: node replacement for cluster {cluster_name}"),
+       ("en_US", "node-replacement-scheduled", "Node replacement is scheduled for cluster {cluster_name}. Nodes pending replacement: {nodes_to_replace}."),
+       ("en_US", "node-replacement-in-progress", "Node replacement is in progress on cluster {cluster_name}. Nodes being replaced: {nodes_in_progress}."),
+       ("en_US", "node-replacement-recovered", "Node replacement has completed on cluster {cluster_name}. No nodes are pending replacement."),
+
+       ("fr_FR", "subject-node-replacement", "{status}: remplacement de nœud pour le cluster {cluster_name}"),
+       ("fr_FR", "node-replacement-scheduled", "Le remplacement de nœuds est planifié pour le cluster {cluster_name}. Nœuds en attente de remplacement: {nodes_to_replace}."),
+       ("fr_FR", "node-replacement-in-progress", "Le remplacement de nœuds est en cours sur le cluster {cluster_name}. Nœuds en cours de remplacement: {nodes_in_progress}."),
+       ("fr_FR", "node-replacement-recovered", "Le remplacement de nœuds est terminé sur le cluster {cluster_name}. Aucun nœud n'est en attente de remplacement."),
+
+       ("fr_BE", "subject-node-replacement", "{status}: remplacement de nœud pour le cluster {cluster_name}"),
+       ("fr_BE", "node-replacement-scheduled", "Le remplacement de nœuds est planifié pour le cluster {cluster_name}. Nœuds en attente de remplacement: {nodes_to_replace}."),
+       ("fr_BE", "node-replacement-in-progress", "Le remplacement de nœuds est en cours sur le cluster {cluster_name}. Nœuds en cours de remplacement: {nodes_in_progress}."),
+       ("fr_BE", "node-replacement-recovered", "Le remplacement de nœuds est terminé sur le cluster {cluster_name}. Aucun nœud n'est en attente de remplacement."),
+
+       ("fr_CA", "subject-node-replacement", "{status}: remplacement de nœud pour le cluster {cluster_name}"),
+       ("fr_CA", "node-replacement-scheduled", "Le remplacement de nœuds est planifié pour le cluster {cluster_name}. Nœuds en attente de remplacement: {nodes_to_replace}."),
+       ("fr_CA", "node-replacement-in-progress", "Le remplacement de nœuds est en cours sur le cluster {cluster_name}. Nœuds en cours de remplacement: {nodes_in_progress}."),
+       ("fr_CA", "node-replacement-recovered", "Le remplacement de nœuds est terminé sur le cluster {cluster_name}. Aucun nœud n'est en attente de remplacement."),
+
+       ("de_DE", "subject-node-replacement", "{status}: Knotenersatz für Cluster {cluster_name}"),
+       ("de_DE", "node-replacement-scheduled", "Der Knotenersatz ist für Cluster {cluster_name} geplant. Knoten mit austehendem Ersatz: {nodes_to_replace}."),
+       ("de_DE", "node-replacement-in-progress", "Der Knotenersatz wird auf Cluster {cluster_name} durchgeführt. Knoten, die gerade ersetzt werden: {nodes_in_progress}."),
+       ("de_DE", "node-replacement-recovered", "Der Knotenersatz auf Cluster {cluster_name} ist abgeschlossen. Es stehen keine Knoten für den Ersatz aus."),
+
+       ("de_AT", "subject-node-replacement", "{status}: Knotenersatz für Cluster {cluster_name}"),
+       ("de_AT", "node-replacement-scheduled", "Der Knotenersatz ist für Cluster {cluster_name} geplant. Knoten mit austehendem Ersatz: {nodes_to_replace}."),
+       ("de_AT", "node-replacement-in-progress", "Der Knotenersatz wird auf Cluster {cluster_name} durchgeführt. Knoten, die gerade ersetzt werden: {nodes_in_progress}."),
+       ("de_AT", "node-replacement-recovered", "Der Knotenersatz auf Cluster {cluster_name} ist abgeschlossen. Es stehen keine Knoten für den Ersatz aus."),
+
+       ("de_CH", "subject-node-replacement", "{status}: Knotenersatz für Cluster {cluster_name}"),
+       ("de_CH", "node-replacement-scheduled", "Der Knotenersatz ist für Cluster {cluster_name} geplant. Knoten mit austehendem Ersatz: {nodes_to_replace}."),
+       ("de_CH", "node-replacement-in-progress", "Der Knotenersatz wird auf Cluster {cluster_name} durchgeführt. Knoten, die gerade ersetzt werden: {nodes_in_progress}."),
+       ("de_CH", "node-replacement-recovered", "Der Knotenersatz auf Cluster {cluster_name} ist abgeschlossen. Es stehen keine Knoten für den Ersatz aus."),
+
+       ("es_ES", "subject-node-replacement", "{status}: sustitución de nodo para el clúster {cluster_name}"),
+       ("es_ES", "node-replacement-scheduled", "Se ha programado la sustitución de nodos para el clúster {cluster_name}. Nodos pendientes de sustitución: {nodes_to_replace}."),
+       ("es_ES", "node-replacement-in-progress", "La sustitución de nodos está en curso en el clúster {cluster_name}. Nodos que se están sustituyendo: {nodes_in_progress}."),
+       ("es_ES", "node-replacement-recovered", "La sustitución de nodos ha finalizado en el clúster {cluster_name}. No hay nodos pendientes de sustitución."),
+
+       ("it_IT", "subject-node-replacement", "{status}: sostituzione nodo per il cluster {cluster_name}"),
+       ("it_IT", "node-replacement-scheduled", "La sostituzione del nodo è pianificata per il cluster {cluster_name}. Nodi in attesa di sostituzione: {nodes_to_replace}."),
+       ("it_IT", "node-replacement-in-progress", "La sostituzione del nodo è in corso sul cluster {cluster_name}. Nodi in fase di sostituzione: {nodes_in_progress}."),
+       ("it_IT", "node-replacement-recovered", "La sostituzione del nodo è completata sul cluster {cluster_name}. Nessun nodo è in attesa di sostituzione."),
+
+       ("it_CH", "subject-node-replacement", "{status}: sostituzione nodo per il cluster {cluster_name}"),
+       ("it_CH", "node-replacement-scheduled", "La sostituzione del nodo è pianificata per il cluster {cluster_name}. Nodi in attesa di sostituzione: {nodes_to_replace}."),
+       ("it_CH", "node-replacement-in-progress", "La sostituzione del nodo è in corso sul cluster {cluster_name}. Nodi in fase di sostituzione: {nodes_in_progress}."),
+       ("it_CH", "node-replacement-recovered", "La sostituzione del nodo è completata sul cluster {cluster_name}. Nessun nodo è in attesa di sostituzione."),
+
+       ("pt_BR", "subject-node-replacement", "{status}: substituição de nó para o cluster {cluster_name}"),
+       ("pt_BR", "node-replacement-scheduled", "A substituição de nó está agendada para o cluster {cluster_name}. Nós pendentes de substituição: {nodes_to_replace}."),
+       ("pt_BR", "node-replacement-in-progress", "A substituição de nó está em andamento no cluster {cluster_name}. Nós sendo substituídos: {nodes_in_progress}."),
+       ("pt_BR", "node-replacement-recovered", "A substituição de nó foi concluída no cluster {cluster_name}. Nenhum nó está pendente de substituição."),
+
+       ("pt_PT", "subject-node-replacement", "{status}: substituição de nó para o cluster {cluster_name}"),
+       ("pt_PT", "node-replacement-scheduled", "A substituição de nó está agendada para o cluster {cluster_name}. Nós pendentes de substituição: {nodes_to_replace}."),
+       ("pt_PT", "node-replacement-in-progress", "A substituição de nó está em curso no cluster {cluster_name}. Nós a ser substituídos: {nodes_in_progress}."),
+       ("pt_PT", "node-replacement-recovered", "A substituição de nó foi concluída no cluster {cluster_name}. Nenhum nó está pendente de substituição."),
+
+       ("pl_PL", "subject-node-replacement", "{status}: wymiana węzła dla klastra {cluster_name}"),
+       ("pl_PL", "node-replacement-scheduled", "Wymiana węzła jest zaplanowana dla klastra {cluster_name}. Węzły oczekujące na wymianę: {nodes_to_replace}."),
+       ("pl_PL", "node-replacement-in-progress", "Wymiana węzła jest w toku w klastrze {cluster_name}. Węzły w trakcie wymiany: {nodes_in_progress}."),
+       ("pl_PL", "node-replacement-recovered", "Wymiana węzła zakończona w klastrze {cluster_name}. Żadne węzły nie oczekują na wymianę."),
+
+       ("hu_HU", "subject-node-replacement", "{status}: csomópontcsere a(z) {cluster_name} fürtön"),
+       ("hu_HU", "node-replacement-scheduled", "Csomópontcsere van ütemezve a(z) {cluster_name} fürtön. Cserére váró csomópontok: {nodes_to_replace}."),
+       ("hu_HU", "node-replacement-in-progress", "Csomópontcsere folyamatban van a(z) {cluster_name} fürtön. Cseréje folyamatban lévő csomópontok: {nodes_in_progress}."),
+       ("hu_HU", "node-replacement-recovered", "A csomópontcsere befejeződött a(z) {cluster_name} fürtön. Nincsenek cserére váró csomópontok."),
+
+       ("sk_SK", "subject-node-replacement", "{status}: výmena uzla pre klaster {cluster_name}"),
+       ("sk_SK", "node-replacement-scheduled", "Výmena uzla je naplánovaná pre klaster {cluster_name}. Uzly čakajúce na výmenu: {nodes_to_replace}."),
+       ("sk_SK", "node-replacement-in-progress", "Výmena uzla prebieha na klastri {cluster_name}. Uzly, ktoré sa práve vymieňajú: {nodes_in_progress}."),
+       ("sk_SK", "node-replacement-recovered", "Výmena uzla bola dokončená na klastri {cluster_name}. Žiadne uzly nečakajú na výmenu."),
+
+       ("ja_JP", "subject-node-replacement", "{status}: クラスター {cluster_name} のノード交換"),
+       ("ja_JP", "node-replacement-scheduled", "クラスター {cluster_name} でノード交換が予定されています。交換保留中のノード: {nodes_to_replace}。"),
+       ("ja_JP", "node-replacement-in-progress", "クラスター {cluster_name} でノード交換が進行中です。交換中のノード: {nodes_in_progress}。"),
+       ("ja_JP", "node-replacement-recovered", "クラスター {cluster_name} でノード交換が完了しました。交換保留中のノードはありません。"),
+
+       ("ko_KR", "subject-node-replacement", "{status}: 클러스터 {cluster_name}의 노드 교체"),
+       ("ko_KR", "node-replacement-scheduled", "클러스터 {cluster_name}의 노드 교체가 예약되었습니다. 교체 대기 중인 노드: {nodes_to_replace}."),
+       ("ko_KR", "node-replacement-in-progress", "클러스터 {cluster_name}에서 노드 교체가 진행 중입니다. 교체 중인 노드: {nodes_in_progress}."),
+       ("ko_KR", "node-replacement-recovered", "클러스터 {cluster_name}에서 노드 교체가 완료되었습니다. 교체 대기 중인 노드가 없습니다."),
+
+       ("zh_TW", "subject-node-replacement", "{status}: 叢集 {cluster_name} 的節點更換"),
+       ("zh_TW", "node-replacement-scheduled", "叢集 {cluster_name} 已排定節點更換。待更換的節點: {nodes_to_replace}。"),
+       ("zh_TW", "node-replacement-in-progress", "叢集 {cluster_name} 的節點更換正在進行中。正在更換的節點: {nodes_in_progress}。"),
+       ("zh_TW", "node-replacement-recovered", "叢集 {cluster_name} 的節點更換已完成。沒有等待更換的節點。"),
+
+       ("tr_TR", "subject-node-replacement", "{status}: {cluster_name} kümesi için düğüm değişimi"),
+       ("tr_TR", "node-replacement-scheduled", "{cluster_name} kümesi için düğüm değişimi planlandı. Değişim bekleyen düğümler: {nodes_to_replace}."),
+       ("tr_TR", "node-replacement-in-progress", "{cluster_name} kümesinde düğüm değişimi devam ediyor. Değiştirilen düğümler: {nodes_in_progress}."),
+       ("tr_TR", "node-replacement-recovered", "{cluster_name} kümesinde düğüm değişimi tamamlandı. Değişim bekleyen düğüm yok.");

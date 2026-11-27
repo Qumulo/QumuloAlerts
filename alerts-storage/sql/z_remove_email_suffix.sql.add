@@ -1,0 +1,7 @@
+-- Remove the email_suffix column from quota tables.
+-- This feature (user_mode="name" + email_suffix) was designed but never implemented
+-- in the consumer — the field was loaded into ConfigDB and then ignored.
+
+ALTER TABLE defaultquota DROP COLUMN IF EXISTS email_suffix;
+ALTER TABLE quotas DROP COLUMN IF EXISTS email_suffix;
+ALTER TABLE softquotas DROP COLUMN IF EXISTS email_suffix;

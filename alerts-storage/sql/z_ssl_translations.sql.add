@@ -1,0 +1,124 @@
+use alerts;
+
+# SSL certificate expiry translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-ssl-status", "{status}: SSL certificate expiry for cluster {cluster_name}"),
+       ("en_GB", "ssl-expiring-warning", "The SSL certificate for cluster {cluster_name} (CN: {subject_cn}) expires in {days_remaining} days on {expiry_date}."),
+       ("en_GB", "ssl-expiring-critical", "The SSL certificate for cluster {cluster_name} (CN: {subject_cn}) expires in {days_remaining} days on {expiry_date}. Renew immediately to avoid service disruption."),
+       ("en_GB", "ssl-expired", "The SSL certificate for cluster {cluster_name} (CN: {subject_cn}) expired on {expiry_date}. Clients may be unable to connect."),
+       ("en_GB", "ssl-status-recovered", "The SSL certificate for cluster {cluster_name} has been renewed. It is valid until {expiry_date}."),
+
+       ("en_US", "subject-ssl-status", "{status}: SSL certificate expiry for cluster {cluster_name}"),
+       ("en_US", "ssl-expiring-warning", "The SSL certificate for cluster {cluster_name} (CN: {subject_cn}) expires in {days_remaining} days on {expiry_date}."),
+       ("en_US", "ssl-expiring-critical", "The SSL certificate for cluster {cluster_name} (CN: {subject_cn}) expires in {days_remaining} days on {expiry_date}. Renew immediately to avoid service disruption."),
+       ("en_US", "ssl-expired", "The SSL certificate for cluster {cluster_name} (CN: {subject_cn}) expired on {expiry_date}. Clients may be unable to connect."),
+       ("en_US", "ssl-status-recovered", "The SSL certificate for cluster {cluster_name} has been renewed. It is valid until {expiry_date}."),
+
+       ("fr_FR", "subject-ssl-status", "{status}: expiration du certificat SSL pour le cluster {cluster_name}"),
+       ("fr_FR", "ssl-expiring-warning", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) expire dans {days_remaining} jours le {expiry_date}."),
+       ("fr_FR", "ssl-expiring-critical", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) expire dans {days_remaining} jours le {expiry_date}. Renouvelez-le immédiatement pour éviter toute interruption de service."),
+       ("fr_FR", "ssl-expired", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) a expiré le {expiry_date}. Les clients peuvent ne pas pouvoir se connecter."),
+       ("fr_FR", "ssl-status-recovered", "Le certificat SSL du cluster {cluster_name} a été renouvelé. Il est valide jusqu'au {expiry_date}."),
+
+       ("fr_BE", "subject-ssl-status", "{status}: expiration du certificat SSL pour le cluster {cluster_name}"),
+       ("fr_BE", "ssl-expiring-warning", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) expire dans {days_remaining} jours le {expiry_date}."),
+       ("fr_BE", "ssl-expiring-critical", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) expire dans {days_remaining} jours le {expiry_date}. Renouvelez-le immédiatement pour éviter toute interruption de service."),
+       ("fr_BE", "ssl-expired", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) a expiré le {expiry_date}. Les clients peuvent ne pas pouvoir se connecter."),
+       ("fr_BE", "ssl-status-recovered", "Le certificat SSL du cluster {cluster_name} a été renouvelé. Il est valide jusqu'au {expiry_date}."),
+
+       ("fr_CA", "subject-ssl-status", "{status}: expiration du certificat SSL pour le cluster {cluster_name}"),
+       ("fr_CA", "ssl-expiring-warning", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) expire dans {days_remaining} jours le {expiry_date}."),
+       ("fr_CA", "ssl-expiring-critical", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) expire dans {days_remaining} jours le {expiry_date}. Renouvelez-le immédiatement pour éviter toute interruption de service."),
+       ("fr_CA", "ssl-expired", "Le certificat SSL du cluster {cluster_name} (CN: {subject_cn}) a expiré le {expiry_date}. Les clients peuvent ne pas pouvoir se connecter."),
+       ("fr_CA", "ssl-status-recovered", "Le certificat SSL du cluster {cluster_name} a été renouvelé. Il est valide jusqu'au {expiry_date}."),
+
+       ("de_DE", "subject-ssl-status", "{status}: SSL-Zertifikatsablauf für Cluster {cluster_name}"),
+       ("de_DE", "ssl-expiring-warning", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) läuft in {days_remaining} Tagen am {expiry_date} ab."),
+       ("de_DE", "ssl-expiring-critical", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) läuft in {days_remaining} Tagen am {expiry_date} ab. Erneuern Sie es sofort, um Dienstunterbrechungen zu vermeiden."),
+       ("de_DE", "ssl-expired", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) ist am {expiry_date} abgelaufen. Clients können möglicherweise keine Verbindung herstellen."),
+       ("de_DE", "ssl-status-recovered", "Das SSL-Zertifikat für Cluster {cluster_name} wurde erneuert. Es ist gültig bis {expiry_date}."),
+
+       ("de_AT", "subject-ssl-status", "{status}: SSL-Zertifikatsablauf für Cluster {cluster_name}"),
+       ("de_AT", "ssl-expiring-warning", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) läuft in {days_remaining} Tagen am {expiry_date} ab."),
+       ("de_AT", "ssl-expiring-critical", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) läuft in {days_remaining} Tagen am {expiry_date} ab. Erneuern Sie es sofort, um Dienstunterbrechungen zu vermeiden."),
+       ("de_AT", "ssl-expired", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) ist am {expiry_date} abgelaufen. Clients können möglicherweise keine Verbindung herstellen."),
+       ("de_AT", "ssl-status-recovered", "Das SSL-Zertifikat für Cluster {cluster_name} wurde erneuert. Es ist gültig bis {expiry_date}."),
+
+       ("de_CH", "subject-ssl-status", "{status}: SSL-Zertifikatsablauf für Cluster {cluster_name}"),
+       ("de_CH", "ssl-expiring-warning", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) läuft in {days_remaining} Tagen am {expiry_date} ab."),
+       ("de_CH", "ssl-expiring-critical", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) läuft in {days_remaining} Tagen am {expiry_date} ab. Erneuern Sie es sofort, um Dienstunterbrechungen zu vermeiden."),
+       ("de_CH", "ssl-expired", "Das SSL-Zertifikat für Cluster {cluster_name} (CN: {subject_cn}) ist am {expiry_date} abgelaufen. Clients können möglicherweise keine Verbindung herstellen."),
+       ("de_CH", "ssl-status-recovered", "Das SSL-Zertifikat für Cluster {cluster_name} wurde erneuert. Es ist gültig bis {expiry_date}."),
+
+       ("es_ES", "subject-ssl-status", "{status}: vencimiento del certificado SSL para el clúster {cluster_name}"),
+       ("es_ES", "ssl-expiring-warning", "El certificado SSL del clúster {cluster_name} (CN: {subject_cn}) vence en {days_remaining} días el {expiry_date}."),
+       ("es_ES", "ssl-expiring-critical", "El certificado SSL del clúster {cluster_name} (CN: {subject_cn}) vence en {days_remaining} días el {expiry_date}. Renuévelo inmediatamente para evitar interrupciones del servicio."),
+       ("es_ES", "ssl-expired", "El certificado SSL del clúster {cluster_name} (CN: {subject_cn}) venció el {expiry_date}. Es posible que los clientes no puedan conectarse."),
+       ("es_ES", "ssl-status-recovered", "El certificado SSL del clúster {cluster_name} se ha renovado. Es válido hasta el {expiry_date}."),
+
+       ("it_IT", "subject-ssl-status", "{status}: scadenza certificato SSL per il cluster {cluster_name}"),
+       ("it_IT", "ssl-expiring-warning", "Il certificato SSL del cluster {cluster_name} (CN: {subject_cn}) scade tra {days_remaining} giorni il {expiry_date}."),
+       ("it_IT", "ssl-expiring-critical", "Il certificato SSL del cluster {cluster_name} (CN: {subject_cn}) scade tra {days_remaining} giorni il {expiry_date}. Rinnovarlo immediatamente per evitare interruzioni del servizio."),
+       ("it_IT", "ssl-expired", "Il certificato SSL del cluster {cluster_name} (CN: {subject_cn}) è scaduto il {expiry_date}. I client potrebbero non essere in grado di connettersi."),
+       ("it_IT", "ssl-status-recovered", "Il certificato SSL del cluster {cluster_name} è stato rinnovato. È valido fino al {expiry_date}."),
+
+       ("it_CH", "subject-ssl-status", "{status}: scadenza certificato SSL per il cluster {cluster_name}"),
+       ("it_CH", "ssl-expiring-warning", "Il certificato SSL del cluster {cluster_name} (CN: {subject_cn}) scade tra {days_remaining} giorni il {expiry_date}."),
+       ("it_CH", "ssl-expiring-critical", "Il certificato SSL del cluster {cluster_name} (CN: {subject_cn}) scade tra {days_remaining} giorni il {expiry_date}. Rinnovarlo immediatamente per evitare interruzioni del servizio."),
+       ("it_CH", "ssl-expired", "Il certificato SSL del cluster {cluster_name} (CN: {subject_cn}) è scaduto il {expiry_date}. I client potrebbero non essere in grado di connettersi."),
+       ("it_CH", "ssl-status-recovered", "Il certificato SSL del cluster {cluster_name} è stato rinnovato. È valido fino al {expiry_date}."),
+
+       ("pt_BR", "subject-ssl-status", "{status}: vencimento do certificado SSL para o cluster {cluster_name}"),
+       ("pt_BR", "ssl-expiring-warning", "O certificado SSL do cluster {cluster_name} (CN: {subject_cn}) vence em {days_remaining} dias em {expiry_date}."),
+       ("pt_BR", "ssl-expiring-critical", "O certificado SSL do cluster {cluster_name} (CN: {subject_cn}) vence em {days_remaining} dias em {expiry_date}. Renove-o imediatamente para evitar interrupções no serviço."),
+       ("pt_BR", "ssl-expired", "O certificado SSL do cluster {cluster_name} (CN: {subject_cn}) expirou em {expiry_date}. Os clientes podem não conseguir se conectar."),
+       ("pt_BR", "ssl-status-recovered", "O certificado SSL do cluster {cluster_name} foi renovado. É válido até {expiry_date}."),
+
+       ("pt_PT", "subject-ssl-status", "{status}: expiração do certificado SSL para o cluster {cluster_name}"),
+       ("pt_PT", "ssl-expiring-warning", "O certificado SSL do cluster {cluster_name} (CN: {subject_cn}) expira em {days_remaining} dias em {expiry_date}."),
+       ("pt_PT", "ssl-expiring-critical", "O certificado SSL do cluster {cluster_name} (CN: {subject_cn}) expira em {days_remaining} dias em {expiry_date}. Renove-o imediatamente para evitar interrupções no serviço."),
+       ("pt_PT", "ssl-expired", "O certificado SSL do cluster {cluster_name} (CN: {subject_cn}) expirou em {expiry_date}. Os clientes podem não conseguir ligar-se."),
+       ("pt_PT", "ssl-status-recovered", "O certificado SSL do cluster {cluster_name} foi renovado. É válido até {expiry_date}."),
+
+       ("pl_PL", "subject-ssl-status", "{status}: wygaśnięcie certyfikatu SSL dla klastra {cluster_name}"),
+       ("pl_PL", "ssl-expiring-warning", "Certyfikat SSL klastra {cluster_name} (CN: {subject_cn}) wygasa za {days_remaining} dni, w dniu {expiry_date}."),
+       ("pl_PL", "ssl-expiring-critical", "Certyfikat SSL klastra {cluster_name} (CN: {subject_cn}) wygasa za {days_remaining} dni, w dniu {expiry_date}. Odnów go natychmiast, aby uniknąć przerw w działaniu usługi."),
+       ("pl_PL", "ssl-expired", "Certyfikat SSL klastra {cluster_name} (CN: {subject_cn}) wygasł w dniu {expiry_date}. Klienci mogą nie być w stanie się połączyć."),
+       ("pl_PL", "ssl-status-recovered", "Certyfikat SSL klastra {cluster_name} został odnowiony. Jest ważny do {expiry_date}."),
+
+       ("hu_HU", "subject-ssl-status", "{status}: SSL-tanúsítvány lejárata a(z) {cluster_name} fürtön"),
+       ("hu_HU", "ssl-expiring-warning", "A(z) {cluster_name} fürt SSL-tanúsítványa (CN: {subject_cn}) {days_remaining} nap múlva, {expiry_date}-n lejár."),
+       ("hu_HU", "ssl-expiring-critical", "A(z) {cluster_name} fürt SSL-tanúsítványa (CN: {subject_cn}) {days_remaining} nap múlva, {expiry_date}-n lejár. Az ügyfélkapcsolatok megszakításának elkerülése érdekében azonnal újítsa meg."),
+       ("hu_HU", "ssl-expired", "A(z) {cluster_name} fürt SSL-tanúsítványa (CN: {subject_cn}) {expiry_date}-n lejárt. Előfordulhat, hogy az ügyfelek nem tudnak csatlakozni."),
+       ("hu_HU", "ssl-status-recovered", "A(z) {cluster_name} fürt SSL-tanúsítványa megújult. {expiry_date}-ig érvényes."),
+
+       ("sk_SK", "subject-ssl-status", "{status}: vypršanie platnosti certifikátu SSL pre klaster {cluster_name}"),
+       ("sk_SK", "ssl-expiring-warning", "Certifikát SSL klastra {cluster_name} (CN: {subject_cn}) vyprší za {days_remaining} dní dňa {expiry_date}."),
+       ("sk_SK", "ssl-expiring-critical", "Certifikát SSL klastra {cluster_name} (CN: {subject_cn}) vyprší za {days_remaining} dní dňa {expiry_date}. Obnovte ho ihneď, aby ste predišli výpadkom služby."),
+       ("sk_SK", "ssl-expired", "Certifikát SSL klastra {cluster_name} (CN: {subject_cn}) vypršal dňa {expiry_date}. Klienti sa nemusia byť schopní pripojiť."),
+       ("sk_SK", "ssl-status-recovered", "Certifikát SSL klastra {cluster_name} bol obnovený. Je platný do {expiry_date}."),
+
+       ("ja_JP", "subject-ssl-status", "{status}: クラスター {cluster_name} の SSL 証明書の有効期限"),
+       ("ja_JP", "ssl-expiring-warning", "クラスター {cluster_name} の SSL 証明書 (CN: {subject_cn}) は {expiry_date} に {days_remaining} 日後に期限切れになります。"),
+       ("ja_JP", "ssl-expiring-critical", "クラスター {cluster_name} の SSL 証明書 (CN: {subject_cn}) は {expiry_date} に {days_remaining} 日後に期限切れになります。サービスの中断を避けるためにすぐに更新してください。"),
+       ("ja_JP", "ssl-expired", "クラスター {cluster_name} の SSL 証明書 (CN: {subject_cn}) は {expiry_date} に期限切れになりました。クライアントが接続できない場合があります。"),
+       ("ja_JP", "ssl-status-recovered", "クラスター {cluster_name} の SSL 証明書が更新されました。{expiry_date} まで有効です。"),
+
+       ("ko_KR", "subject-ssl-status", "{status}: 클러스터 {cluster_name}의 SSL 인증서 만료"),
+       ("ko_KR", "ssl-expiring-warning", "클러스터 {cluster_name}의 SSL 인증서(CN: {subject_cn})가 {expiry_date}에 {days_remaining}일 후 만료됩니다."),
+       ("ko_KR", "ssl-expiring-critical", "클러스터 {cluster_name}의 SSL 인증서(CN: {subject_cn})가 {expiry_date}에 {days_remaining}일 후 만료됩니다. 서비스 중단을 방지하려면 즉시 갱신하세요."),
+       ("ko_KR", "ssl-expired", "클러스터 {cluster_name}의 SSL 인증서(CN: {subject_cn})가 {expiry_date}에 만료되었습니다. 클라이언트가 연결하지 못할 수 있습니다."),
+       ("ko_KR", "ssl-status-recovered", "클러스터 {cluster_name}의 SSL 인증서가 갱신되었습니다. {expiry_date}까지 유효합니다."),
+
+       ("zh_TW", "subject-ssl-status", "{status}: 叢集 {cluster_name} 的 SSL 憑證到期"),
+       ("zh_TW", "ssl-expiring-warning", "叢集 {cluster_name} 的 SSL 憑證 (CN: {subject_cn}) 將在 {days_remaining} 天後的 {expiry_date} 到期。"),
+       ("zh_TW", "ssl-expiring-critical", "叢集 {cluster_name} 的 SSL 憑證 (CN: {subject_cn}) 將在 {days_remaining} 天後的 {expiry_date} 到期。請立即更新以避免服務中斷。"),
+       ("zh_TW", "ssl-expired", "叢集 {cluster_name} 的 SSL 憑證 (CN: {subject_cn}) 已於 {expiry_date} 到期。用戶端可能無法連線。"),
+       ("zh_TW", "ssl-status-recovered", "叢集 {cluster_name} 的 SSL 憑證已更新。有效期至 {expiry_date}。"),
+
+       ("tr_TR", "subject-ssl-status", "{status}: {cluster_name} kümesi için SSL sertifikası süresi"),
+       ("tr_TR", "ssl-expiring-warning", "{cluster_name} kümesinin SSL sertifikası (CN: {subject_cn}) {expiry_date} tarihinde, {days_remaining} gün sonra sona eriyor."),
+       ("tr_TR", "ssl-expiring-critical", "{cluster_name} kümesinin SSL sertifikası (CN: {subject_cn}) {expiry_date} tarihinde, {days_remaining} gün sonra sona eriyor. Hizmet kesintisini önlemek için hemen yenileyin."),
+       ("tr_TR", "ssl-expired", "{cluster_name} kümesinin SSL sertifikası (CN: {subject_cn}) {expiry_date} tarihinde sona erdi. İstemciler bağlanamayabilir."),
+       ("tr_TR", "ssl-status-recovered", "{cluster_name} kümesinin SSL sertifikası yenilendi. {expiry_date} tarihine kadar geçerlidir.");

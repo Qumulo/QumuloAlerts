@@ -1,0 +1,64 @@
+-- Add translation keys for the role privileges alert plugin.
+-- Fires when the QumuloAlerts role on a cluster is missing new privileges
+-- added by a Qumulo Core upgrade.
+
+INSERT IGNORE INTO lang_translations (locale, lookup_name, message) VALUES
+       ("en_GB", "subject-role-privileges", "{status}: role privileges update available for cluster {cluster_name}"),
+       ("en_GB", "role-privileges-missing", "The QumuloAlerts role on cluster {cluster_name} is missing {missing_count} new privilege(s). Visit the Clusters page in the Web UI to update the role."),
+
+       ("en_US", "subject-role-privileges", "{status}: role privileges update available for cluster {cluster_name}"),
+       ("en_US", "role-privileges-missing", "The QumuloAlerts role on cluster {cluster_name} is missing {missing_count} new privilege(s). Visit the Clusters page in the Web UI to update the role."),
+
+       ("fr_BE", "subject-role-privileges", "{status}: mise à jour des privilèges disponible pour le cluster {cluster_name}"),
+       ("fr_BE", "role-privileges-missing", "Le rôle QumuloAlerts sur le cluster {cluster_name} manque {missing_count} nouveau(x) privilège(s). Visitez la page Clusters dans l'interface Web pour mettre à jour le rôle."),
+
+       ("fr_CA", "subject-role-privileges", "{status}: mise à jour des privilèges disponible pour le cluster {cluster_name}"),
+       ("fr_CA", "role-privileges-missing", "Le rôle QumuloAlerts sur le cluster {cluster_name} manque {missing_count} nouveau(x) privilège(s). Visitez la page Clusters dans l'interface Web pour mettre à jour le rôle."),
+
+       ("fr_FR", "subject-role-privileges", "{status}: mise à jour des privilèges disponible pour le cluster {cluster_name}"),
+       ("fr_FR", "role-privileges-missing", "Le rôle QumuloAlerts sur le cluster {cluster_name} manque {missing_count} nouveau(x) privilège(s). Visitez la page Clusters dans l'interface Web pour mettre à jour le rôle."),
+
+       ("de_AT", "subject-role-privileges", "{status}: Rollenberechtigungs-Update verfügbar für Cluster {cluster_name}"),
+       ("de_AT", "role-privileges-missing", "Der Rolle QumuloAlerts auf Cluster {cluster_name} fehlen {missing_count} neue Berechtigung(en). Besuchen Sie die Seite Cluster in der Web-Oberfläche, um die Rolle zu aktualisieren."),
+
+       ("de_DE", "subject-role-privileges", "{status}: Rollenberechtigungs-Update verfügbar für Cluster {cluster_name}"),
+       ("de_DE", "role-privileges-missing", "Der Rolle QumuloAlerts auf Cluster {cluster_name} fehlen {missing_count} neue Berechtigung(en). Besuchen Sie die Seite Cluster in der Web-Oberfläche, um die Rolle zu aktualisieren."),
+
+       ("de_CH", "subject-role-privileges", "{status}: Rollenberechtigungs-Update verfügbar für Cluster {cluster_name}"),
+       ("de_CH", "role-privileges-missing", "Der Rolle QumuloAlerts auf Cluster {cluster_name} fehlen {missing_count} neue Berechtigung(en). Besuchen Sie die Seite Cluster in der Web-Oberfläche, um die Rolle zu aktualisieren."),
+
+       ("hu_HU", "subject-role-privileges", "{status}: szerepkörjogosultság-frissítés érhető el a(z) {cluster_name} fürtön"),
+       ("hu_HU", "role-privileges-missing", "A(z) {cluster_name} fürtön lévő QumuloAlerts szerepkörből {missing_count} új jogosultság hiányzik. A szerepkör frissítéséhez látogasson el a webes felhasználói felület Fürtök oldalára."),
+
+       ("it_IT", "subject-role-privileges", "{status}: aggiornamento privilegi disponibile per il cluster {cluster_name}"),
+       ("it_IT", "role-privileges-missing", "Al ruolo QumuloAlerts sul cluster {cluster_name} mancano {missing_count} nuovo/i privilegio/i. Visitare la pagina Cluster nell'interfaccia Web per aggiornare il ruolo."),
+
+       ("it_CH", "subject-role-privileges", "{status}: aggiornamento privilegi disponibile per il cluster {cluster_name}"),
+       ("it_CH", "role-privileges-missing", "Al ruolo QumuloAlerts sul cluster {cluster_name} mancano {missing_count} nuovo/i privilegio/i. Visitare la pagina Cluster nell'interfaccia Web per aggiornare il ruolo."),
+
+       ("ja_JP", "subject-role-privileges", "{status}: クラスター {cluster_name} のロール権限の更新が利用可能"),
+       ("ja_JP", "role-privileges-missing", "クラスター {cluster_name} の QumuloAlerts ロールに {missing_count} 件の新しい権限がありません。Web UI のクラスターページにアクセスしてロールを更新してください。"),
+
+       ("ko_KR", "subject-role-privileges", "{status}: 클러스터 {cluster_name}에 대한 역할 권한 업데이트 가능"),
+       ("ko_KR", "role-privileges-missing", "클러스터 {cluster_name}의 QumuloAlerts 역할에 {missing_count}개의 새 권한이 누락되어 있습니다. Web UI의 클러스터 페이지를 방문하여 역할을 업데이트하세요."),
+
+       ("zh_TW", "subject-role-privileges", "{status}: 叢集 {cluster_name} 有可用的角色權限更新"),
+       ("zh_TW", "role-privileges-missing", "叢集 {cluster_name} 上的 QumuloAlerts 角色缺少 {missing_count} 個新權限。請造訪 Web UI 的叢集頁面以更新角色。"),
+
+       ("pl_PL", "subject-role-privileges", "{status}: dostępna aktualizacja uprawnień roli dla klastra {cluster_name}"),
+       ("pl_PL", "role-privileges-missing", "Roli QumuloAlerts w klastrze {cluster_name} brakuje {missing_count} nowych uprawnień. Odwiedź stronę Klastrów w interfejsie Web, aby zaktualizować rolę."),
+
+       ("pt_BR", "subject-role-privileges", "{status}: atualização de privilégios de função disponível para o cluster {cluster_name}"),
+       ("pt_BR", "role-privileges-missing", "A função QumuloAlerts no cluster {cluster_name} está sem {missing_count} novo(s) privilégio(s). Acesse a página Clusters na interface Web para atualizar a função."),
+
+       ("pt_PT", "subject-role-privileges", "{status}: atualização de privilégios de função disponível para o cluster {cluster_name}"),
+       ("pt_PT", "role-privileges-missing", "A função QumuloAlerts no cluster {cluster_name} tem {missing_count} novo(s) privilégio(s) em falta. Aceda à página Clusters na interface Web para atualizar a função."),
+
+       ("sk_SK", "subject-role-privileges", "{status}: dostupná aktualizácia oprávnení roly pre klaster {cluster_name}"),
+       ("sk_SK", "role-privileges-missing", "Role QumuloAlerts v klastri {cluster_name} chýba {missing_count} nové oprávnenie(-a). Navštívte stránku Klastre vo webovom rozhraní a aktualizujte rolu."),
+
+       ("es_ES", "subject-role-privileges", "{status}: actualización de privilegios de rol disponible para el clúster {cluster_name}"),
+       ("es_ES", "role-privileges-missing", "Al rol QumuloAlerts del clúster {cluster_name} le faltan {missing_count} nuevos privilegios. Visite la página de Clústeres en la interfaz Web para actualizar el rol."),
+
+       ("tr_TR", "subject-role-privileges", "{status}: {cluster_name} kümesi için rol ayrıcalıkları güncellemesi mevcut"),
+       ("tr_TR", "role-privileges-missing", "{cluster_name} kümesindeki QumuloAlerts rolünde {missing_count} yeni ayrıcalık eksik. Rolü güncellemek için Web arayüzündeki Kümeler sayfasını ziyaret edin.");

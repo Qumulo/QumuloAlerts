@@ -1,0 +1,104 @@
+use alerts;
+
+# SSD endurance translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-ssd-endurance", "{status}: SSD endurance for cluster {cluster_name}"),
+       ("en_GB", "ssd-endurance-critical", "SSD drive in bay {drive_bay} on node {node_id} of cluster {cluster_name} has {level}% endurance remaining. Drive failure is imminent."),
+       ("en_GB", "ssd-endurance-warning", "SSD drive in bay {drive_bay} on node {node_id} of cluster {cluster_name} has {level}% endurance remaining."),
+       ("en_GB", "ssd-endurance-recovered", "SSD drive in bay {drive_bay} on node {node_id} of cluster {cluster_name} endurance has recovered to {level}%."),
+
+       ("en_US", "subject-ssd-endurance", "{status}: SSD endurance for cluster {cluster_name}"),
+       ("en_US", "ssd-endurance-critical", "SSD drive in bay {drive_bay} on node {node_id} of cluster {cluster_name} has {level}% endurance remaining. Drive failure is imminent."),
+       ("en_US", "ssd-endurance-warning", "SSD drive in bay {drive_bay} on node {node_id} of cluster {cluster_name} has {level}% endurance remaining."),
+       ("en_US", "ssd-endurance-recovered", "SSD drive in bay {drive_bay} on node {node_id} of cluster {cluster_name} endurance has recovered to {level}%."),
+
+       ("fr_FR", "subject-ssd-endurance", "{status}: endurance SSD pour le cluster {cluster_name}"),
+       ("fr_FR", "ssd-endurance-critical", "Le lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a {level}% d'endurance restante. Une défaillance du lecteur est imminente."),
+       ("fr_FR", "ssd-endurance-warning", "Le lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a {level}% d'endurance restante."),
+       ("fr_FR", "ssd-endurance-recovered", "L'endurance du lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a récupéré à {level}%."),
+
+       ("fr_BE", "subject-ssd-endurance", "{status}: endurance SSD pour le cluster {cluster_name}"),
+       ("fr_BE", "ssd-endurance-critical", "Le lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a {level}% d'endurance restante. Une défaillance du lecteur est imminente."),
+       ("fr_BE", "ssd-endurance-warning", "Le lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a {level}% d'endurance restante."),
+       ("fr_BE", "ssd-endurance-recovered", "L'endurance du lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a récupéré à {level}%."),
+
+       ("fr_CA", "subject-ssd-endurance", "{status}: endurance SSD pour le cluster {cluster_name}"),
+       ("fr_CA", "ssd-endurance-critical", "Le lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a {level}% d'endurance restante. Une défaillance du lecteur est imminente."),
+       ("fr_CA", "ssd-endurance-warning", "Le lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a {level}% d'endurance restante."),
+       ("fr_CA", "ssd-endurance-recovered", "L'endurance du lecteur SSD dans la baie {drive_bay} sur le nœud {node_id} du cluster {cluster_name} a récupéré à {level}%."),
+
+       ("de_DE", "subject-ssd-endurance", "{status}: SSD-Ausdauer für Cluster {cluster_name}"),
+       ("de_DE", "ssd-endurance-critical", "Das SSD-Laufwerk in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat noch {level}% Ausdauer. Ein Laufwerkausfall ist unmittelbar bevorstehend."),
+       ("de_DE", "ssd-endurance-warning", "Das SSD-Laufwerk in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat noch {level}% Ausdauer."),
+       ("de_DE", "ssd-endurance-recovered", "Die Ausdauer des SSD-Laufwerks in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat sich auf {level}% erholt."),
+
+       ("de_AT", "subject-ssd-endurance", "{status}: SSD-Ausdauer für Cluster {cluster_name}"),
+       ("de_AT", "ssd-endurance-critical", "Das SSD-Laufwerk in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat noch {level}% Ausdauer. Ein Laufwerkausfall ist unmittelbar bevorstehend."),
+       ("de_AT", "ssd-endurance-warning", "Das SSD-Laufwerk in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat noch {level}% Ausdauer."),
+       ("de_AT", "ssd-endurance-recovered", "Die Ausdauer des SSD-Laufwerks in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat sich auf {level}% erholt."),
+
+       ("de_CH", "subject-ssd-endurance", "{status}: SSD-Ausdauer für Cluster {cluster_name}"),
+       ("de_CH", "ssd-endurance-critical", "Das SSD-Laufwerk in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat noch {level}% Ausdauer. Ein Laufwerkausfall ist unmittelbar bevorstehend."),
+       ("de_CH", "ssd-endurance-warning", "Das SSD-Laufwerk in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat noch {level}% Ausdauer."),
+       ("de_CH", "ssd-endurance-recovered", "Die Ausdauer des SSD-Laufwerks in Schacht {drive_bay} auf Knoten {node_id} von Cluster {cluster_name} hat sich auf {level}% erholt."),
+
+       ("es_ES", "subject-ssd-endurance", "{status}: resistencia SSD para el clúster {cluster_name}"),
+       ("es_ES", "ssd-endurance-critical", "La unidad SSD en la bahía {drive_bay} del nodo {node_id} del clúster {cluster_name} tiene {level}% de resistencia restante. El fallo de la unidad es inminente."),
+       ("es_ES", "ssd-endurance-warning", "La unidad SSD en la bahía {drive_bay} del nodo {node_id} del clúster {cluster_name} tiene {level}% de resistencia restante."),
+       ("es_ES", "ssd-endurance-recovered", "La resistencia de la unidad SSD en la bahía {drive_bay} del nodo {node_id} del clúster {cluster_name} se ha recuperado al {level}%."),
+
+       ("it_IT", "subject-ssd-endurance", "{status}: resistenza SSD per il cluster {cluster_name}"),
+       ("it_IT", "ssd-endurance-critical", "L'unità SSD nel vano {drive_bay} sul nodo {node_id} del cluster {cluster_name} ha il {level}% di resistenza rimanente. Il guasto dell'unità è imminente."),
+       ("it_IT", "ssd-endurance-warning", "L'unità SSD nel vano {drive_bay} sul nodo {node_id} del cluster {cluster_name} ha il {level}% di resistenza rimanente."),
+       ("it_IT", "ssd-endurance-recovered", "La resistenza dell'unità SSD nel vano {drive_bay} sul nodo {node_id} del cluster {cluster_name} si è ripristinata al {level}%."),
+
+       ("it_CH", "subject-ssd-endurance", "{status}: resistenza SSD per il cluster {cluster_name}"),
+       ("it_CH", "ssd-endurance-critical", "L'unità SSD nel vano {drive_bay} sul nodo {node_id} del cluster {cluster_name} ha il {level}% di resistenza rimanente. Il guasto dell'unità è imminente."),
+       ("it_CH", "ssd-endurance-warning", "L'unità SSD nel vano {drive_bay} sul nodo {node_id} del cluster {cluster_name} ha il {level}% di resistenza rimanente."),
+       ("it_CH", "ssd-endurance-recovered", "La resistenza dell'unità SSD nel vano {drive_bay} sul nodo {node_id} del cluster {cluster_name} si è ripristinata al {level}%."),
+
+       ("pt_BR", "subject-ssd-endurance", "{status}: resistência do SSD para o cluster {cluster_name}"),
+       ("pt_BR", "ssd-endurance-critical", "A unidade SSD no compartimento {drive_bay} do nó {node_id} do cluster {cluster_name} tem {level}% de resistência restante. A falha da unidade é iminente."),
+       ("pt_BR", "ssd-endurance-warning", "A unidade SSD no compartimento {drive_bay} do nó {node_id} do cluster {cluster_name} tem {level}% de resistência restante."),
+       ("pt_BR", "ssd-endurance-recovered", "A resistência da unidade SSD no compartimento {drive_bay} do nó {node_id} do cluster {cluster_name} se recuperou para {level}%."),
+
+       ("pt_PT", "subject-ssd-endurance", "{status}: resistência do SSD para o cluster {cluster_name}"),
+       ("pt_PT", "ssd-endurance-critical", "A unidade SSD no compartimento {drive_bay} do nó {node_id} do cluster {cluster_name} tem {level}% de resistência restante. A falha da unidade é iminente."),
+       ("pt_PT", "ssd-endurance-warning", "A unidade SSD no compartimento {drive_bay} do nó {node_id} do cluster {cluster_name} tem {level}% de resistência restante."),
+       ("pt_PT", "ssd-endurance-recovered", "A resistência da unidade SSD no compartimento {drive_bay} do nó {node_id} do cluster {cluster_name} recuperou para {level}%."),
+
+       ("pl_PL", "subject-ssd-endurance", "{status}: wytrzymałość dysków SSD dla klastra {cluster_name}"),
+       ("pl_PL", "ssd-endurance-critical", "Dysk SSD w kieszeni {drive_bay} węzła {node_id} klastra {cluster_name} ma {level}% pozostałej wytrzymałości. Awaria dysku jest nieuchronna."),
+       ("pl_PL", "ssd-endurance-warning", "Dysk SSD w kieszeni {drive_bay} węzła {node_id} klastra {cluster_name} ma {level}% pozostałej wytrzymałości."),
+       ("pl_PL", "ssd-endurance-recovered", "Wytrzymałość dysku SSD w kieszeni {drive_bay} węzła {node_id} klastra {cluster_name} wróciła do {level}%."),
+
+       ("hu_HU", "subject-ssd-endurance", "{status}: SSD-élettartam a(z) {cluster_name} fürtön"),
+       ("hu_HU", "ssd-endurance-critical", "A(z) {cluster_name} fürt {node_id} csomópontján lévő {drive_bay} rekeszben lévő SSD-meghajtón {level}% élettartam maradt. A meghajtó meghibásodása közel van."),
+       ("hu_HU", "ssd-endurance-warning", "A(z) {cluster_name} fürt {node_id} csomópontján lévő {drive_bay} rekeszben lévő SSD-meghajtón {level}% élettartam maradt."),
+       ("hu_HU", "ssd-endurance-recovered", "A(z) {cluster_name} fürt {node_id} csomópontján lévő {drive_bay} rekeszben lévő SSD-meghajtó élettartama {level}%-ra nőtt."),
+
+       ("sk_SK", "subject-ssd-endurance", "{status}: výdrž SSD pre klaster {cluster_name}"),
+       ("sk_SK", "ssd-endurance-critical", "Disk SSD v pozícii {drive_bay} na uzle {node_id} klastra {cluster_name} má zostatok výdrže {level}%. Zlyhanie disku je bezprostredné."),
+       ("sk_SK", "ssd-endurance-warning", "Disk SSD v pozícii {drive_bay} na uzle {node_id} klastra {cluster_name} má zostatok výdrže {level}%."),
+       ("sk_SK", "ssd-endurance-recovered", "Výdrž disku SSD v pozícii {drive_bay} na uzle {node_id} klastra {cluster_name} sa obnovila na {level}%."),
+
+       ("ja_JP", "subject-ssd-endurance", "{status}: クラスター {cluster_name} の SSD 耐久性"),
+       ("ja_JP", "ssd-endurance-critical", "クラスター {cluster_name} のノード {node_id} のドライブベイ {drive_bay} の SSD ドライブの残り耐久性は {level}% です。ドライブの障害が差し迫っています。"),
+       ("ja_JP", "ssd-endurance-warning", "クラスター {cluster_name} のノード {node_id} のドライブベイ {drive_bay} の SSD ドライブの残り耐久性は {level}% です。"),
+       ("ja_JP", "ssd-endurance-recovered", "クラスター {cluster_name} のノード {node_id} のドライブベイ {drive_bay} の SSD ドライブの耐久性が {level}% に回復しました。"),
+
+       ("ko_KR", "subject-ssd-endurance", "{status}: 클러스터 {cluster_name}의 SSD 내구성"),
+       ("ko_KR", "ssd-endurance-critical", "클러스터 {cluster_name}의 노드 {node_id}의 드라이브 베이 {drive_bay}에 있는 SSD 드라이브의 내구성이 {level}% 남았습니다. 드라이브 장애가 임박했습니다."),
+       ("ko_KR", "ssd-endurance-warning", "클러스터 {cluster_name}의 노드 {node_id}의 드라이브 베이 {drive_bay}에 있는 SSD 드라이브의 내구성이 {level}% 남았습니다."),
+       ("ko_KR", "ssd-endurance-recovered", "클러스터 {cluster_name}의 노드 {node_id}의 드라이브 베이 {drive_bay}에 있는 SSD 드라이브의 내구성이 {level}%로 회복되었습니다."),
+
+       ("zh_TW", "subject-ssd-endurance", "{status}: 叢集 {cluster_name} 的 SSD 耐久性"),
+       ("zh_TW", "ssd-endurance-critical", "叢集 {cluster_name} 節點 {node_id} 磁碟槽 {drive_bay} 中的 SSD 磁碟剩餘耐久性為 {level}%。磁碟故障即將發生。"),
+       ("zh_TW", "ssd-endurance-warning", "叢集 {cluster_name} 節點 {node_id} 磁碟槽 {drive_bay} 中的 SSD 磁碟剩餘耐久性為 {level}%。"),
+       ("zh_TW", "ssd-endurance-recovered", "叢集 {cluster_name} 節點 {node_id} 磁碟槽 {drive_bay} 中的 SSD 磁碟耐久性已恢復至 {level}%。"),
+
+       ("tr_TR", "subject-ssd-endurance", "{status}: {cluster_name} kümesi için SSD dayanıklılığı"),
+       ("tr_TR", "ssd-endurance-critical", "{cluster_name} kümesinin {node_id} düğümündeki {drive_bay} yuvasındaki SSD sürücüsünün {level}% dayanıklılığı kaldı. Sürücü arızası yakın."),
+       ("tr_TR", "ssd-endurance-warning", "{cluster_name} kümesinin {node_id} düğümündeki {drive_bay} yuvasındaki SSD sürücüsünün {level}% dayanıklılığı kaldı."),
+       ("tr_TR", "ssd-endurance-recovered", "{cluster_name} kümesinin {node_id} düğümündeki {drive_bay} yuvasındaki SSD sürücüsünün dayanıklılığı {level}% seviyesine geri döndü.");

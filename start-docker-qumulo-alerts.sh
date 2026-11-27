@@ -5,7 +5,7 @@ export MARIADB_VERSION=latest
 export INFLUXDB_VERSION=2.6.1
 export INFLUXDB_CONFIGDIR=$(pwd)/influxdb/config
 
-export QUMULOALERTS_VERSION=7.2.6
+export QUMULOALERTS_VERSION=7.2.7
 export ALERTS_CONFIGDIR=$(pwd)/config/alerts/
 
 export CONSUMER_CONFIGDIR=$(pwd)/config/consumer/
@@ -19,6 +19,9 @@ docker network create --driver bridge --attachable qumuloalerts
 # permissions or it will fail
 
 chmod 777 grafana-storage
+
+# Ensure sql files are readable inside the AlertsDB container on Linux
+chmod -R a+rX alerts-storage/
 
 # If you have a docker swarm, then uncomment the following line and
 # comment the line on "docker-compose up"

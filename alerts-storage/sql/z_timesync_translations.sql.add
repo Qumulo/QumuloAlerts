@@ -1,0 +1,108 @@
+﻿use alerts;
+
+# NTP time-sync translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-ntp-status", "{status}: NTP time synchronisation for cluster {cluster_name}"),
+       ("en_GB", "ntp-unsynchronized", "{count} node(s) are not synchronised with NTP on cluster {cluster_name}: {nodes}"),
+       ("en_GB", "ntp-status-recovered", "All nodes on cluster {cluster_name} are synchronised with NTP."),
+
+       ("en_US", "subject-ntp-status", "{status}: NTP time synchronization for cluster {cluster_name}"),
+       ("en_US", "ntp-unsynchronized", "{count} node(s) are not synchronized with NTP on cluster {cluster_name}: {nodes}"),
+       ("en_US", "ntp-status-recovered", "All nodes on cluster {cluster_name} are synchronized with NTP."),
+
+       ("fr_FR", "subject-ntp-status", "{status}: synchronisation NTP pour le cluster {cluster_name}"),
+       ("fr_FR", "ntp-unsynchronized", "{count} nœud(s) ne sont pas synchronisés avec NTP sur le cluster {cluster_name}: {nodes}"),
+       ("fr_FR", "ntp-status-recovered", "Tous les nœuds du cluster {cluster_name} sont synchronisés avec NTP."),
+
+       ("fr_BE", "subject-ntp-status", "{status}: synchronisation NTP pour le cluster {cluster_name}"),
+       ("fr_BE", "ntp-unsynchronized", "{count} nœud(s) ne sont pas synchronisés avec NTP sur le cluster {cluster_name}: {nodes}"),
+       ("fr_BE", "ntp-status-recovered", "Tous les nœuds du cluster {cluster_name} sont synchronisés avec NTP."),
+
+       ("fr_CA", "subject-ntp-status", "{status}: synchronisation NTP pour le cluster {cluster_name}"),
+       ("fr_CA", "ntp-unsynchronized", "{count} nœud(s) ne sont pas synchronisés avec NTP sur le cluster {cluster_name}: {nodes}"),
+       ("fr_CA", "ntp-status-recovered", "Tous les nœuds du cluster {cluster_name} sont synchronisés avec NTP."),
+
+       ("de_DE", "subject-ntp-status", "{status}: NTP-Zeitsynchronisierung für Cluster {cluster_name}"),
+       ("de_DE", "ntp-unsynchronized", "{count} Knoten sind auf Cluster {cluster_name} nicht mit NTP synchronisiert: {nodes}"),
+       ("de_DE", "ntp-status-recovered", "Alle Knoten auf Cluster {cluster_name} sind mit NTP synchronisiert."),
+
+       ("de_AT", "subject-ntp-status", "{status}: NTP-Zeitsynchronisierung für Cluster {cluster_name}"),
+       ("de_AT", "ntp-unsynchronized", "{count} Knoten sind auf Cluster {cluster_name} nicht mit NTP synchronisiert: {nodes}"),
+       ("de_AT", "ntp-status-recovered", "Alle Knoten auf Cluster {cluster_name} sind mit NTP synchronisiert."),
+
+       ("de_CH", "subject-ntp-status", "{status}: NTP-Zeitsynchronisierung für Cluster {cluster_name}"),
+       ("de_CH", "ntp-unsynchronized", "{count} Knoten sind auf Cluster {cluster_name} nicht mit NTP synchronisiert: {nodes}"),
+       ("de_CH", "ntp-status-recovered", "Alle Knoten auf Cluster {cluster_name} sind mit NTP synchronisiert."),
+
+       ("es_ES", "subject-ntp-status", "{status}: sincronización NTP para el clúster {cluster_name}"),
+       ("es_ES", "ntp-unsynchronized", "{count} nodo(s) no están sincronizados con NTP en el clúster {cluster_name}: {nodes}"),
+       ("es_ES", "ntp-status-recovered", "Todos los nodos del clúster {cluster_name} están sincronizados con NTP."),
+
+       ("it_IT", "subject-ntp-status", "{status}: sincronizzazione NTP per il cluster {cluster_name}"),
+       ("it_IT", "ntp-unsynchronized", "{count} nodo/i non sono sincronizzati con NTP sul cluster {cluster_name}: {nodes}"),
+       ("it_IT", "ntp-status-recovered", "Tutti i nodi del cluster {cluster_name} sono sincronizzati con NTP."),
+
+       ("it_CH", "subject-ntp-status", "{status}: sincronizzazione NTP per il cluster {cluster_name}"),
+       ("it_CH", "ntp-unsynchronized", "{count} nodo/i non sono sincronizzati con NTP sul cluster {cluster_name}: {nodes}"),
+       ("it_CH", "ntp-status-recovered", "Tutti i nodi del cluster {cluster_name} sono sincronizzati con NTP."),
+
+       ("pt_BR", "subject-ntp-status", "{status}: sincronização NTP para o cluster {cluster_name}"),
+       ("pt_BR", "ntp-unsynchronized", "{count} nó(s) não estão sincronizados com NTP no cluster {cluster_name}: {nodes}"),
+       ("pt_BR", "ntp-status-recovered", "Todos os nós do cluster {cluster_name} estão sincronizados com NTP."),
+
+       ("pt_PT", "subject-ntp-status", "{status}: sincronização NTP para o cluster {cluster_name}"),
+       ("pt_PT", "ntp-unsynchronized", "{count} nó(s) não estão sincronizados com NTP no cluster {cluster_name}: {nodes}"),
+       ("pt_PT", "ntp-status-recovered", "Todos os nós do cluster {cluster_name} estão sincronizados com NTP."),
+
+       ("pl_PL", "subject-ntp-status", "{status}: synchronizacja czasu NTP dla klastra {cluster_name}"),
+       ("pl_PL", "ntp-unsynchronized", "{count} węzeł/węzły nie są zsynchronizowane z NTP w klastrze {cluster_name}: {nodes}"),
+       ("pl_PL", "ntp-status-recovered", "Wszystkie węzły klastra {cluster_name} są zsynchronizowane z NTP."),
+
+       ("hu_HU", "subject-ntp-status", "{status}: NTP időszinkronizáció a(z) {cluster_name} fürtön"),
+       ("hu_HU", "ntp-unsynchronized", "{count} csomópont nincs szinkronizálva az NTP-vel a(z) {cluster_name} fürtön: {nodes}"),
+       ("hu_HU", "ntp-status-recovered", "A(z) {cluster_name} fürt összes csomópontja szinkronizálva van az NTP-vel."),
+
+       ("sk_SK", "subject-ntp-status", "{status}: synchronizácia času NTP pre klaster {cluster_name}"),
+       ("sk_SK", "ntp-unsynchronized", "{count} uzol/uzly nie sú synchronizované s NTP v klastri {cluster_name}: {nodes}"),
+       ("sk_SK", "ntp-status-recovered", "Všetky uzly klastra {cluster_name} sú synchronizované s NTP."),
+
+       ("ja_JP", "subject-ntp-status", "{status}: クラスター {cluster_name} の NTP 時刻同期"),
+       ("ja_JP", "ntp-unsynchronized", "クラスター {cluster_name} の {count} ノードが NTP と同期していません: {nodes}"),
+       ("ja_JP", "ntp-status-recovered", "クラスター {cluster_name} のすべてのノードが NTP と同期しています。"),
+
+       ("ko_KR", "subject-ntp-status", "{status}: 클러스터 {cluster_name}의 NTP 시간 동기화"),
+       ("ko_KR", "ntp-unsynchronized", "클러스터 {cluster_name}의 {count}개 노드가 NTP와 동기화되지 않았습니다: {nodes}"),
+       ("ko_KR", "ntp-status-recovered", "클러스터 {cluster_name}의 모든 노드가 NTP와 동기화되었습니다."),
+
+       ("zh_TW", "subject-ntp-status", "{status}: 叢集 {cluster_name} 的 NTP 時間同步"),
+       ("zh_TW", "ntp-unsynchronized", "叢集 {cluster_name} 有 {count} 個節點未與 NTP 同步: {nodes}"),
+       ("zh_TW", "ntp-status-recovered", "叢集 {cluster_name} 的所有節點已與 NTP 同步。"),
+
+       ("tr_TR", "subject-ntp-status", "{status}: {cluster_name} kümesi için NTP zaman senkronizasyonu"),
+       ("tr_TR", "ntp-unsynchronized", "{cluster_name} kümesinde {count} düğüm NTP ile senkronize değil: {nodes}"),
+       ("tr_TR", "ntp-status-recovered", "{cluster_name} kümesindeki tüm düğümler NTP ile senkronize.");
+
+# ntp-cluster-unsynchronized: cluster-wide alert for Core < 7.10 (no per-node data available)
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "ntp-cluster-unsynchronized", "The cluster {cluster_name} is not synchronised with NTP."),
+       ("en_US", "ntp-cluster-unsynchronized", "The cluster {cluster_name} is not synchronized with NTP."),
+       ("fr_FR", "ntp-cluster-unsynchronized", "Le cluster {cluster_name} n'est pas synchronisé avec NTP."),
+       ("fr_BE", "ntp-cluster-unsynchronized", "Le cluster {cluster_name} n'est pas synchronisé avec NTP."),
+       ("fr_CA", "ntp-cluster-unsynchronized", "Le cluster {cluster_name} n'est pas synchronisé avec NTP."),
+       ("de_DE", "ntp-cluster-unsynchronized", "Der Cluster {cluster_name} ist nicht mit NTP synchronisiert."),
+       ("de_AT", "ntp-cluster-unsynchronized", "Der Cluster {cluster_name} ist nicht mit NTP synchronisiert."),
+       ("de_CH", "ntp-cluster-unsynchronized", "Der Cluster {cluster_name} ist nicht mit NTP synchronisiert."),
+       ("es_ES", "ntp-cluster-unsynchronized", "El clúster {cluster_name} no está sincronizado con NTP."),
+       ("it_IT", "ntp-cluster-unsynchronized", "Il cluster {cluster_name} non è sincronizzato con NTP."),
+       ("it_CH", "ntp-cluster-unsynchronized", "Il cluster {cluster_name} non è sincronizzato con NTP."),
+       ("pt_BR", "ntp-cluster-unsynchronized", "O cluster {cluster_name} não está sincronizado com NTP."),
+       ("pt_PT", "ntp-cluster-unsynchronized", "O cluster {cluster_name} não está sincronizado com NTP."),
+       ("pl_PL", "ntp-cluster-unsynchronized", "Klaster {cluster_name} nie jest zsynchronizowany z NTP."),
+       ("hu_HU", "ntp-cluster-unsynchronized", "A(z) {cluster_name} fürt nincs szinkronizálva az NTP-vel."),
+       ("sk_SK", "ntp-cluster-unsynchronized", "Klaster {cluster_name} nie je synchronizovaný s NTP."),
+       ("ja_JP", "ntp-cluster-unsynchronized", "クラスター {cluster_name} が NTP と同期していません。"),
+       ("ko_KR", "ntp-cluster-unsynchronized", "클러스터 {cluster_name}가 NTP와 동기화되지 않았습니다."),
+       ("zh_TW", "ntp-cluster-unsynchronized", "叢集 {cluster_name} 未與 NTP 同步。"),
+       ("tr_TR", "ntp-cluster-unsynchronized", "{cluster_name} kümesi NTP ile senkronize değil.");

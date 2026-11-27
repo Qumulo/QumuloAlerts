@@ -1,0 +1,104 @@
+use alerts;
+
+# License status translations — added in 7.2.7
+
+insert ignore into lang_translations (locale, lookup_name, message) values
+       ("en_GB", "subject-license-status", "{status}: software licence status for cluster {cluster_name}"),
+       ("en_GB", "license-grace-period", "Cluster {cluster_name} has no valid licence and is running in its grace period. The cluster will be throttled when the grace period ends on {grace_period_end}."),
+       ("en_GB", "license-enforced", "Cluster {cluster_name} has no valid licence and the grace period has ended. Cluster performance may be throttled. Please apply a valid licence immediately."),
+       ("en_GB", "license-status-recovered", "Cluster {cluster_name} now has a valid licence. Normal operation has been restored."),
+
+       ("en_US", "subject-license-status", "{status}: software license status for cluster {cluster_name}"),
+       ("en_US", "license-grace-period", "Cluster {cluster_name} has no valid license and is running in its grace period. The cluster will be throttled when the grace period ends on {grace_period_end}."),
+       ("en_US", "license-enforced", "Cluster {cluster_name} has no valid license and the grace period has ended. Cluster performance may be throttled. Please apply a valid license immediately."),
+       ("en_US", "license-status-recovered", "Cluster {cluster_name} now has a valid license. Normal operation has been restored."),
+
+       ("fr_FR", "subject-license-status", "{status}: état de la licence logicielle pour le cluster {cluster_name}"),
+       ("fr_FR", "license-grace-period", "Le cluster {cluster_name} ne dispose pas de licence valide et fonctionne en période de grâce. Le cluster sera limité à l'expiration de la période de grâce le {grace_period_end}."),
+       ("fr_FR", "license-enforced", "Le cluster {cluster_name} ne dispose pas de licence valide et la période de grâce est terminée. Les performances du cluster peuvent être limitées. Veuillez appliquer immédiatement une licence valide."),
+       ("fr_FR", "license-status-recovered", "Le cluster {cluster_name} dispose maintenant d'une licence valide. Le fonctionnement normal a été rétabli."),
+
+       ("fr_BE", "subject-license-status", "{status}: état de la licence logicielle pour le cluster {cluster_name}"),
+       ("fr_BE", "license-grace-period", "Le cluster {cluster_name} ne dispose pas de licence valide et fonctionne en période de grâce. Le cluster sera limité à l'expiration de la période de grâce le {grace_period_end}."),
+       ("fr_BE", "license-enforced", "Le cluster {cluster_name} ne dispose pas de licence valide et la période de grâce est terminée. Les performances du cluster peuvent être limitées. Veuillez appliquer immédiatement une licence valide."),
+       ("fr_BE", "license-status-recovered", "Le cluster {cluster_name} dispose maintenant d'une licence valide. Le fonctionnement normal a été rétabli."),
+
+       ("fr_CA", "subject-license-status", "{status}: état de la licence logicielle pour le cluster {cluster_name}"),
+       ("fr_CA", "license-grace-period", "Le cluster {cluster_name} ne dispose pas de licence valide et fonctionne en période de grâce. Le cluster sera limité à l'expiration de la période de grâce le {grace_period_end}."),
+       ("fr_CA", "license-enforced", "Le cluster {cluster_name} ne dispose pas de licence valide et la période de grâce est terminée. Les performances du cluster peuvent être limitées. Veuillez appliquer immédiatement une licence valide."),
+       ("fr_CA", "license-status-recovered", "Le cluster {cluster_name} dispose maintenant d'une licence valide. Le fonctionnement normal a été rétabli."),
+
+       ("de_DE", "subject-license-status", "{status}: Software-Lizenzstatus für Cluster {cluster_name}"),
+       ("de_DE", "license-grace-period", "Cluster {cluster_name} hat keine gültige Lizenz und befindet sich in der Nachfrist. Der Cluster wird nach Ablauf der Nachfrist am {grace_period_end} gedrosselt."),
+       ("de_DE", "license-enforced", "Cluster {cluster_name} hat keine gültige Lizenz und die Nachfrist ist abgelaufen. Die Clusterleistung kann gedrosselt sein. Bitte wenden Sie sofort eine gültige Lizenz an."),
+       ("de_DE", "license-status-recovered", "Cluster {cluster_name} verfügt jetzt über eine gültige Lizenz. Der normale Betrieb wurde wiederhergestellt."),
+
+       ("de_AT", "subject-license-status", "{status}: Software-Lizenzstatus für Cluster {cluster_name}"),
+       ("de_AT", "license-grace-period", "Cluster {cluster_name} hat keine gültige Lizenz und befindet sich in der Nachfrist. Der Cluster wird nach Ablauf der Nachfrist am {grace_period_end} gedrosselt."),
+       ("de_AT", "license-enforced", "Cluster {cluster_name} hat keine gültige Lizenz und die Nachfrist ist abgelaufen. Die Clusterleistung kann gedrosselt sein. Bitte wenden Sie sofort eine gültige Lizenz an."),
+       ("de_AT", "license-status-recovered", "Cluster {cluster_name} verfügt jetzt über eine gültige Lizenz. Der normale Betrieb wurde wiederhergestellt."),
+
+       ("de_CH", "subject-license-status", "{status}: Software-Lizenzstatus für Cluster {cluster_name}"),
+       ("de_CH", "license-grace-period", "Cluster {cluster_name} hat keine gültige Lizenz und befindet sich in der Nachfrist. Der Cluster wird nach Ablauf der Nachfrist am {grace_period_end} gedrosselt."),
+       ("de_CH", "license-enforced", "Cluster {cluster_name} hat keine gültige Lizenz und die Nachfrist ist abgelaufen. Die Clusterleistung kann gedrosselt sein. Bitte wenden Sie sofort eine gültige Lizenz an."),
+       ("de_CH", "license-status-recovered", "Cluster {cluster_name} verfügt jetzt über eine gültige Lizenz. Der normale Betrieb wurde wiederhergestellt."),
+
+       ("es_ES", "subject-license-status", "{status}: estado de la licencia de software para el clúster {cluster_name}"),
+       ("es_ES", "license-grace-period", "El clúster {cluster_name} no tiene una licencia válida y está en período de gracia. El clúster se limitará cuando el período de gracia finalice el {grace_period_end}."),
+       ("es_ES", "license-enforced", "El clúster {cluster_name} no tiene una licencia válida y el período de gracia ha finalizado. El rendimiento del clúster puede estar limitado. Aplique una licencia válida inmediatamente."),
+       ("es_ES", "license-status-recovered", "El clúster {cluster_name} ahora tiene una licencia válida. Se ha restaurado el funcionamiento normal."),
+
+       ("it_IT", "subject-license-status", "{status}: stato della licenza software per il cluster {cluster_name}"),
+       ("it_IT", "license-grace-period", "Il cluster {cluster_name} non ha una licenza valida ed è in periodo di grazia. Il cluster verrà limitato alla scadenza del periodo di grazia il {grace_period_end}."),
+       ("it_IT", "license-enforced", "Il cluster {cluster_name} non ha una licenza valida e il periodo di grazia è terminato. Le prestazioni del cluster potrebbero essere limitate. Applicare immediatamente una licenza valida."),
+       ("it_IT", "license-status-recovered", "Il cluster {cluster_name} dispone ora di una licenza valida. Il normale funzionamento è stato ripristinato."),
+
+       ("it_CH", "subject-license-status", "{status}: stato della licenza software per il cluster {cluster_name}"),
+       ("it_CH", "license-grace-period", "Il cluster {cluster_name} non ha una licenza valida ed è in periodo di grazia. Il cluster verrà limitato alla scadenza del periodo di grazia il {grace_period_end}."),
+       ("it_CH", "license-enforced", "Il cluster {cluster_name} non ha una licenza valida e il periodo di grazia è terminato. Le prestazioni del cluster potrebbero essere limitate. Applicare immediatamente una licenza valida."),
+       ("it_CH", "license-status-recovered", "Il cluster {cluster_name} dispone ora di una licenza valida. Il normale funzionamento è stato ripristinato."),
+
+       ("pt_BR", "subject-license-status", "{status}: status da licença de software para o cluster {cluster_name}"),
+       ("pt_BR", "license-grace-period", "O cluster {cluster_name} não tem uma licença válida e está no período de carência. O cluster será limitado quando o período de carência terminar em {grace_period_end}."),
+       ("pt_BR", "license-enforced", "O cluster {cluster_name} não tem uma licença válida e o período de carência terminou. O desempenho do cluster pode estar limitado. Aplique uma licença válida imediatamente."),
+       ("pt_BR", "license-status-recovered", "O cluster {cluster_name} agora tem uma licença válida. A operação normal foi restaurada."),
+
+       ("pt_PT", "subject-license-status", "{status}: estado da licença de software para o cluster {cluster_name}"),
+       ("pt_PT", "license-grace-period", "O cluster {cluster_name} não tem uma licença válida e está no período de graça. O cluster será limitado quando o período de graça terminar em {grace_period_end}."),
+       ("pt_PT", "license-enforced", "O cluster {cluster_name} não tem uma licença válida e o período de graça terminou. O desempenho do cluster pode estar limitado. Aplique uma licença válida imediatamente."),
+       ("pt_PT", "license-status-recovered", "O cluster {cluster_name} tem agora uma licença válida. O funcionamento normal foi restaurado."),
+
+       ("pl_PL", "subject-license-status", "{status}: stan licencji oprogramowania dla klastra {cluster_name}"),
+       ("pl_PL", "license-grace-period", "Klaster {cluster_name} nie ma ważnej licencji i działa w okresie karencji. Klaster zostanie ograniczony po zakończeniu okresu karencji w dniu {grace_period_end}."),
+       ("pl_PL", "license-enforced", "Klaster {cluster_name} nie ma ważnej licencji, a okres karencji dobiegł końca. Wydajność klastra może być ograniczona. Niezwłocznie zastosuj ważną licencję."),
+       ("pl_PL", "license-status-recovered", "Klaster {cluster_name} ma teraz ważną licencję. Przywrócono normalną pracę."),
+
+       ("hu_HU", "subject-license-status", "{status}: szoftverlicenc állapota a(z) {cluster_name} fürtön"),
+       ("hu_HU", "license-grace-period", "A(z) {cluster_name} fürtnek nincs érvényes licence, és türelmi időszakban működik. A fürt korlátozásra kerül, amikor a türelmi időszak {grace_period_end} lejár."),
+       ("hu_HU", "license-enforced", "A(z) {cluster_name} fürtnek nincs érvényes licence, és a türelmi időszak lejárt. A fürt teljesítménye korlátozott lehet. Azonnal alkalmazzon érvényes licencet."),
+       ("hu_HU", "license-status-recovered", "A(z) {cluster_name} fürt most érvényes licenccel rendelkezik. A normál működés visszaállt."),
+
+       ("sk_SK", "subject-license-status", "{status}: stav softvérovej licencie pre klaster {cluster_name}"),
+       ("sk_SK", "license-grace-period", "Klaster {cluster_name} nemá platnú licenciu a funguje v období odkladu. Klaster bude obmedzený po uplynutí obdobia odkladu dňa {grace_period_end}."),
+       ("sk_SK", "license-enforced", "Klaster {cluster_name} nemá platnú licenciu a obdobie odkladu skončilo. Výkon klastra môže byť obmedzený. Okamžite použite platnú licenciu."),
+       ("sk_SK", "license-status-recovered", "Klaster {cluster_name} má teraz platnú licenciu. Normálna prevádzka bola obnovená."),
+
+       ("ja_JP", "subject-license-status", "{status}: クラスター {cluster_name} のソフトウェアライセンス状態"),
+       ("ja_JP", "license-grace-period", "クラスター {cluster_name} に有効なライセンスがなく、猶予期間中です。猶予期間が {grace_period_end} に終了すると、クラスターが制限されます。"),
+       ("ja_JP", "license-enforced", "クラスター {cluster_name} に有効なライセンスがなく、猶予期間が終了しました。クラスターのパフォーマンスが制限されている可能性があります。有効なライセンスを直ちに適用してください。"),
+       ("ja_JP", "license-status-recovered", "クラスター {cluster_name} に有効なライセンスが設定されました。通常の動作が復元されました。"),
+
+       ("ko_KR", "subject-license-status", "{status}: 클러스터 {cluster_name}의 소프트웨어 라이선스 상태"),
+       ("ko_KR", "license-grace-period", "클러스터 {cluster_name}에 유효한 라이선스가 없으며 유예 기간 중입니다. {grace_period_end}에 유예 기간이 종료되면 클러스터가 제한됩니다."),
+       ("ko_KR", "license-enforced", "클러스터 {cluster_name}에 유효한 라이선스가 없으며 유예 기간이 종료되었습니다. 클러스터 성능이 제한될 수 있습니다. 유효한 라이선스를 즉시 적용하세요."),
+       ("ko_KR", "license-status-recovered", "클러스터 {cluster_name}에 유효한 라이선스가 설정되었습니다. 정상 작동이 복원되었습니다."),
+
+       ("zh_TW", "subject-license-status", "{status}: 叢集 {cluster_name} 的軟體授權狀態"),
+       ("zh_TW", "license-grace-period", "叢集 {cluster_name} 沒有有效的授權，正在寬限期內運行。寬限期將於 {grace_period_end} 結束，屆時叢集將受到限制。"),
+       ("zh_TW", "license-enforced", "叢集 {cluster_name} 沒有有效的授權，寬限期已結束。叢集效能可能受到限制。請立即套用有效的授權。"),
+       ("zh_TW", "license-status-recovered", "叢集 {cluster_name} 現在有有效的授權。已恢復正常運作。"),
+
+       ("tr_TR", "subject-license-status", "{status}: {cluster_name} kümesi için yazılım lisansı durumu"),
+       ("tr_TR", "license-grace-period", "{cluster_name} kümesinin geçerli bir lisansı yok ve tolerans süresi içinde çalışıyor. Tolerans süresi {grace_period_end} tarihinde sona erdiğinde küme kısıtlanacak."),
+       ("tr_TR", "license-enforced", "{cluster_name} kümesinin geçerli bir lisansı yok ve tolerans süresi sona erdi. Küme performansı kısıtlanmış olabilir. Lütfen derhal geçerli bir lisans uygulayın."),
+       ("tr_TR", "license-status-recovered", "{cluster_name} kümesi artık geçerli bir lisansa sahip. Normal çalışma yeniden sağlandı.");

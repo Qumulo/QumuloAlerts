@@ -1430,7 +1430,7 @@
             "type": "influxdb",
             "uid": "9nOXzqPVk"
           },
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_disk_uncorrectable_media_errors_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\n",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_disk_uncorrectable_media_errors_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)\n",
           "refId": "A"
         }
       ],
@@ -1522,7 +1522,7 @@
             "type": "influxdb",
             "uid": "9nOXzqPVk"
           },
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_disk_transport_errors_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_disk_transport_errors_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)",
           "refId": "A"
         }
       ],
@@ -1612,7 +1612,7 @@
             "uid": "9nOXzqPVk"
           },
           "hide": false,
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_transmitted_bytes_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> derivative(nonNegative: false)\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"Transmitted\", interface: r.interface, role: r.role, node_id: r.node_id}))\n  |> yield(name: \"Transmitted\")\n",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_transmitted_bytes_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)\n  |> derivative(nonNegative: false)\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"Transmitted\", interface: r.interface, role: r.role, node_id: r.node_id}))\n  |> yield(name: \"Transmitted\")\n",
           "refId": "A"
         },
         {
@@ -1621,7 +1621,7 @@
             "uid": "9nOXzqPVk"
           },
           "hide": false,
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_received_bytes_total_total\")\r\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\r\n  |> derivative(nonNegative: false)\r\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"Received\", interface: r.interface, role: r.role, node_id: r.node_id}))\r\n  |> yield(name: \"Received\")",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_received_bytes_total_total\")\r\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\r\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)\r\n  |> derivative(nonNegative: false)\r\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"Received\", interface: r.interface, role: r.role, node_id: r.node_id}))\r\n  |> yield(name: \"Received\")",
           "refId": "B"
         }
       ],
@@ -1714,7 +1714,7 @@
             "type": "influxdb",
             "uid": "9nOXzqPVk"
           },
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_transmitted_packets_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"TX\", interface: r.interface, role: r.role, node_id: r.node_id}))\n  |> derivative(nonNegative: true)\n  |> yield(name: \"TX\")",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_transmitted_packets_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"TX\", interface: r.interface, role: r.role, node_id: r.node_id}))\n  |> derivative(nonNegative: true)\n  |> yield(name: \"TX\")",
           "refId": "A"
         },
         {
@@ -1723,7 +1723,7 @@
             "uid": "9nOXzqPVk"
           },
           "hide": false,
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_received_packets_total_total\")\r\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\r\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\r\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"RX\", interface: r.interface, role: r.role, node_id: r.node_id}))\r\n  |> derivative(nonNegative: true)\r\n  |> yield(name: \"RX\")",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_received_packets_total_total\")\r\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\r\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\r\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)\r\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"RX\", interface: r.interface, role: r.role, node_id: r.node_id}))\r\n  |> derivative(nonNegative: true)\r\n  |> yield(name: \"RX\")",
           "refId": "B"
         }
       ],
@@ -1815,7 +1815,7 @@
             "type": "influxdb",
             "uid": "9nOXzqPVk"
           },
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_transmit_errors_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"TX\", interface: r.interface, role: r.role, node_id: r.node_id}))\n  |> yield(name: \"TX\")",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_transmit_errors_total_total\")\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"TX\", interface: r.interface, role: r.role, node_id: r.node_id}))\n  |> yield(name: \"TX\")",
           "refId": "A"
         },
         {
@@ -1824,7 +1824,7 @@
             "uid": "9nOXzqPVk"
           },
           "hide": false,
-          "query": "from(bucket: \"Qumulo Alerts Metrics\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_receive_errors_total_total\")\r\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\r\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\r\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"RX\", interface: r.interface, role: r.role, node_id: r.node_id}))\r\n  |> yield(name: \"RX\")",
+          "query": "from(bucket: \"Qumulo Alerts Metrics\")\r\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |> filter(fn: (r) => r[\"_measurement\"] == \"qumulo_network_interface_receive_errors_total_total\")\r\n  |> filter(fn: (r) => r[\"cluster_name\"] == \"${Cluster}\")\r\n  |> filter(fn: (r) => r[\"node_id\"] == \"${Node}\")\r\n  |> aggregateWindow(every: v.windowPeriod, fn: sum, createEmpty: false)\r\n  |> map(fn: (r) => ({_value: r._value, _time: r._time, _field: \"RX\", interface: r.interface, role: r.role, node_id: r.node_id}))\r\n  |> yield(name: \"RX\")",
           "refId": "B"
         }
       ],
