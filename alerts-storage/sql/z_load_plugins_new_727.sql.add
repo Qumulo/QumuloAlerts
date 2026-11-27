@@ -1,0 +1,60 @@
+use alerts;
+
+# Add plugins introduced in QumuloAlerts 7.2.7 (Alarms)
+
+insert ignore into plugins
+       (name, category, description)
+   values
+       ('SSD', 'Alarms', 'Monitor SSD drive endurance levels on all cluster nodes');
+
+# Add plugins introduced in QumuloAlerts 7.2.7 (Alerts)
+
+insert ignore into plugins
+       (name, category, description)
+   values
+       ('Encryption', 'Alerts', 'Monitor at-rest encryption key store connectivity and status'),
+       ('LDAP', 'Alerts', 'Monitor LDAP connection health across all cluster nodes'),
+       ('License', 'Alerts', 'Monitor software license status and enforcement state'),
+       ('NodeReplacement', 'Alerts', 'Monitor node replacement plan status on a Qumulo cluster'),
+       ('Portal', 'Alerts', 'Monitor Cloud Data Fabric portal status and spoke cache capacity'),
+       ('Protection', 'Alerts', 'Monitor cluster data protection status (node and drive failure tolerance)'),
+       ('RolePrivileges', 'Alerts', 'Alert when the QumuloAlerts role is missing privileges after a Core upgrade'),
+       ('SSL', 'Alerts', 'Monitor SSL certificate expiry on a Qumulo cluster'),
+       ('TimeSync', 'Alerts', 'Monitor NTP time synchronisation status on all cluster nodes'),
+       ('Upgrade', 'Alerts', 'Monitor software upgrade status and blocked-upgrade conditions');
+
+# Activate new plugins for all existing clusters
+
+insert ignore into assoc_clusterplugins (cluster_id, plugin_id)
+select c.id, p.id
+from clusters c, plugins p
+where p.name in ('SSD', 'Encryption', 'LDAP', 'License', 'NodeReplacement',
+                 'Portal', 'Protection', 'RolePrivileges', 'SSL', 'TimeSync', 'Upgrade');
+
+# Add notify events for new plugins
+
+insert ignore into notifyevents
+       (name, category, subcategory, description)
+   values
+       ('NOTIFY_ENCRYPTION', 'Alerts', 'Encryption', 'Notification when encryption key store status changes'),
+       ('NOTIFY_LDAP', 'Alerts', 'LDAP', 'Notification when LDAP connection health changes on any cluster node'),
+       ('NOTIFY_LICENSE', 'Alerts', 'License', 'Notification when software license status or enforcement state changes'),
+       ('NOTIFY_NODEREPLACEMENT', 'Alerts', 'NodeReplacement', 'Notification when node replacement plan status changes'),
+       ('NOTIFY_PORTAL', 'Alerts', 'Portal', 'Notification when Cloud Data Fabric portal status or cache capacity changes'),
+       ('NOTIFY_PROTECTION', 'Alerts', 'Protection', 'Notification when cluster data protection status changes'),
+       ('NOTIFY_ROLEPRIVILEGES', 'Alerts', 'RolePrivileges', 'Notification when the QumuloAlerts role is missing privileges after a Core upgrade'),
+       ('NOTIFY_SSD', 'Alarms', 'SSD', 'Notification when SSD drive endurance reaches a warning or critical threshold'),
+       ('NOTIFY_SSL', 'Alerts', 'SSL', 'Notification when an SSL certificate is approaching expiry'),
+       ('NOTIFY_TIMESYNC', 'Alerts', 'TimeSync', 'Notification when NTP time synchronisation status changes on any cluster node'),
+       ('NOTIFY_UPGRADE', 'Alerts', 'Upgrade', 'Notification when a software upgrade starts, completes, or is blocked');
+
+# Add new notify events to the NotifyAll group
+
+insert ignore into assoc_notifyevents(group_id, event_id)
+       select r.id as group_id, p.id as event_id
+       from notifygroup r
+       inner join notifyevents p
+       where r.name = "NotifyAll"
+         and p.name in ('NOTIFY_ENCRYPTION', 'NOTIFY_LDAP', 'NOTIFY_LICENSE', 'NOTIFY_NODEREPLACEMENT',
+                        'NOTIFY_PORTAL', 'NOTIFY_PROTECTION', 'NOTIFY_ROLEPRIVILEGES', 'NOTIFY_SSD',
+                        'NOTIFY_SSL', 'NOTIFY_TIMESYNC', 'NOTIFY_UPGRADE');
