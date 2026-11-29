@@ -1,0 +1,30 @@
+use alerts;
+
+# Add replication-error-cleared translation key for all locales (existing installs)
+# This key was present in load_lang_translations.sql for fresh installs but
+# was missing from migrations, causing the consumer to deliver a formatting
+# error message when a replication error was cleared.
+
+insert ignore into lang_translations
+       (locale, lookup_name, message)
+   values
+       ("en_GB", "replication-error-cleared", "The replication relationship ({replication_id}) to {target_cluster_name} for {directory_name} directory error has been cleared."),
+       ("en_US", "replication-error-cleared", "The replication relationship ({replication_id}) to {target_cluster_name} for {directory_name} directory error has been cleared."),
+       ("fr_BE", "replication-error-cleared", "L'erreur de la relation de réplication ({replication_id}) avec {target_cluster_name} pour le répertoire {directory_name} a été résolue."),
+       ("fr_CA", "replication-error-cleared", "L'erreur de la relation de réplication ({replication_id}) avec {target_cluster_name} pour le répertoire {directory_name} a été résolue."),
+       ("fr_FR", "replication-error-cleared", "L'erreur de la relation de réplication ({replication_id}) avec {target_cluster_name} pour le répertoire {directory_name} a été résolue."),
+       ("de_AT", "replication-error-cleared", "Der Fehler der Replikationsbeziehung ({replication_id}) zu {target_cluster_name} für das Verzeichnis {directory_name} wurde behoben."),
+       ("de_CH", "replication-error-cleared", "Der Fehler der Replikationsbeziehung ({replication_id}) zu {target_cluster_name} für das Verzeichnis {directory_name} wurde behoben."),
+       ("de_DE", "replication-error-cleared", "Der Fehler der Replikationsbeziehung ({replication_id}) zu {target_cluster_name} für das Verzeichnis {directory_name} wurde behoben."),
+       ("hu_HU", "replication-error-cleared", "A replikációs kapcsolat ({replication_id}) a {target_cluster_name} klaszterben a {directory_name} könyvtárhoz tartozó hiba törlődött."),
+       ("it_CH", "replication-error-cleared", "L'errore nella replica ({replication_id}) verso il cluster {target_cluster_name} per la directory {directory_name} è stato risolto."),
+       ("it_IT", "replication-error-cleared", "L'errore nella replica ({replication_id}) verso il cluster {target_cluster_name} per la directory {directory_name} è stato risolto."),
+       ("ja_JP", "replication-error-cleared", "{directory_name} ディレクトリに対する{target_cluster_name}とのレプリケーション関係 ({replication_id}) のエラーが解消されました。"),
+       ("ko_KR", "replication-error-cleared", "디렉토리 {directory_name} 에 대한 {target_cluster_name}의 복제 관계 ({replication_id})의 오류가 해결되었습니다."),
+       ("pl_PL", "replication-error-cleared", "Błąd relacji replikacji ({replication_id}) do {target_cluster_name} dla katalogu {directory_name} został usunięty."),
+       ("pt_BR", "replication-error-cleared", "O erro da relação de réplica ({replication_id}) para {target_cluster_name} pelo diretório {directory_name} foi resolvido."),
+       ("pt_PT", "replication-error-cleared", "O erro da relação de réplica ({replication_id}) para {target_cluster_name} pelo diretório {directory_name} foi resolvido."),
+       ("sk_SK", "replication-error-cleared", "Chyba replikačného vzťahu ({replication_id}) ku klastru {target_cluster_name} pre adresár {directory_name} bola vyriešená."),
+       ("es_ES", "replication-error-cleared", "El error de la Replicación con id ({replication_id}) al cluster {target_cluster_name} para el directorio {directory_name} ha sido resuelto."),
+       ("tr_TR", "replication-error-cleared", "{directory_name} dizini için {target_cluster_name} cluster ile olan replikasyon ilişkisindeki ({replication_id}) hata giderildi."),
+       ("zh_TW", "replication-error-cleared", "复制关系 ({replication_id}) 到 {target_cluster_name} 的 {directory_name} 目录的错误已清除。");
