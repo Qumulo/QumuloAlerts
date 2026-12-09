@@ -1,0 +1,24 @@
+-- Migration: add nfs-setting translation key to all locales
+-- This key was missing, causing translation unavailable on NFS global setting change events
+
+INSERT IGNORE INTO lang_translations (locale, lookup_name, message) VALUES
+  ("en_GB", "nfs-setting", "General NFS setting {setting_name} has been modified."),
+  ("en_US", "nfs-setting", "General NFS setting {setting_name} has been modified."),
+  ("fr_BE", "nfs-setting", "Le paramètre général NFS {setting_name} a été modifié."),
+  ("fr_CA", "nfs-setting", "Le paramètre général NFS {setting_name} a été modifié."),
+  ("fr_FR", "nfs-setting", "Le paramètre général NFS {setting_name} a été modifié."),
+  ("de_AT", "nfs-setting", "Die allgemeine NFS-Einstellung {setting_name} wurde geändert."),
+  ("de_DE", "nfs-setting", "Die allgemeine NFS-Einstellung {setting_name} wurde geändert."),
+  ("de_CH", "nfs-setting", "Die allgemeine NFS-Einstellung {setting_name} wurde geändert."),
+  ("hu_HU", "nfs-setting", "Általános NFS beállítás {setting_name} módosítva."),
+  ("it_IT", "nfs-setting", "Le impostazioni generali di NFS {setting_name} sono state modificate."),
+  ("it_CH", "nfs-setting", "Le impostazioni generali di NFS {setting_name} sono state modificate."),
+  ("ja_JP", "nfs-setting", "{setting_name} のNFS一般設定が修正されました"),
+  ("ko_KR", "nfs-setting", "{setting_name} 이(가) NFS 일반 설정에서 수정되었습니다."),
+  ("zh_TW", "nfs-setting", "NFS 设置 {setting_name} 已被修改。"),
+  ("pl_PL", "nfs-setting", "Zmodyfikowano ogólne ustawienie NFS {setting_name}."),
+  ("pt_BR", "nfs-setting", "A configuração geral de NFS {setting_name} foi modificada"),
+  ("pt_PT", "nfs-setting", "A configuração geral de NFS {setting_name} foi modificada"),
+  ("sk_SK", "nfs-setting", "Všeobecné NFS nastavenie {setting_name} bolo zmenené."),
+  ("es_ES", "nfs-setting", "El parametro de configuración de NFS global {setting_name} ha sido modficado."),
+  ("tr_TR", "nfs-setting", "General NFS ayarları {setting_name} değiştirildi.");

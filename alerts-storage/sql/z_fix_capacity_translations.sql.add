@@ -1,0 +1,7 @@
+-- Migration: fix ja_JP cluster-capacity-percent placeholder typo
+-- The placeholder was {percent} instead of {percentage}, causing KeyError
+-- when the capacity consumer tried to format the message
+
+UPDATE lang_translations
+SET message = 'クラスタは容量の {percentage} パーセントです'
+WHERE locale = 'ja_JP' AND lookup_name = 'cluster-capacity-percent';

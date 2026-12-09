@@ -9,6 +9,11 @@
 - Enhancement: Cluster connectivity alerts now include the cluster name in the message body; translations updated for all 20 supported locales
 - New: Added missing `restriper-blocked` translation key for all 20 supported locales
 - Bug Fix: Cloud monitoring settings change events always produced a "translation unavailable" message instead of the expected notification
+- Bug Fix: VPN/remote support plugin could crash with an AttributeError when a new node appeared after the first poll cycle; existing node connection state was also never refreshed, causing disconnect alerts to never fire after the first check
+- Bug Fix: Capacity alert emails always produced a "translation unavailable" message — the consumer was looking up incorrect translation key names
+- Bug Fix: NFS global setting change events always produced a "translation unavailable" message; translation keys added for all 20 locales
+- Bug Fix: Japanese capacity alert emails failed with a KeyError due to a placeholder name typo in the translation string
+- Bug Fix: Several additional AlertsUtils and AlertsAPI correctness fixes — SimpleExchange logger initialization crash, ConfigDB crash when no InfluxDB is configured, capacity router error message crash on update, log level endpoint mutated shared class state
 
 ## 7.2.7
 - Enhancement: Dynamic plugin version gating — each `.plugin` file now declares an optional `MinimumClusterVersion`; the Collector skips any plugin whose minimum exceeds the connected cluster's Core version and logs the reason; `ThreadedPlugin` exposes `self.cluster_version` as a version tuple so plugins can branch between API endpoints at runtime without additional cluster calls
