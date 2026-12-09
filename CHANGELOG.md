@@ -8,6 +8,7 @@
 - Bug Fix: Users API role assignment failed with an AttributeError on every update request
 - Enhancement: Cluster connectivity alerts now include the cluster name in the message body; translations updated for all 20 supported locales
 - New: Added missing `restriper-blocked` translation key for all 20 supported locales
+- Bug Fix: Cloud monitoring settings change events always produced a "translation unavailable" message instead of the expected notification
 
 ## 7.2.7
 - Enhancement: Dynamic plugin version gating — each `.plugin` file now declares an optional `MinimumClusterVersion`; the Collector skips any plugin whose minimum exceeds the connected cluster's Core version and logs the reason; `ThreadedPlugin` exposes `self.cluster_version` as a version tuple so plugins can branch between API endpoints at runtime without additional cluster calls
