@@ -1,0 +1,24 @@
+-- Migration: add restriper-blocked translation key to all locales
+-- This key was missing, causing uncaught AlertsNoLanguageTranslation on restriper-blocked events
+
+INSERT IGNORE INTO lang_translations (locale, lookup_name, message) VALUES
+  ("en_GB", "restriper-blocked", "Restriper is blocked"),
+  ("en_US", "restriper-blocked", "Restriper is blocked"),
+  ("fr_BE", "restriper-blocked", "Restriper est bloqué."),
+  ("fr_CA", "restriper-blocked", "Restriper est bloqué."),
+  ("fr_FR", "restriper-blocked", "Restriper est bloqué."),
+  ("de_AT", "restriper-blocked", "Restriper ist blockiert"),
+  ("de_DE", "restriper-blocked", "Restriper ist blockiert"),
+  ("de_CH", "restriper-blocked", "Restriper ist blockiert"),
+  ("hu_HU", "restriper-blocked", "A Restriper blokkolva"),
+  ("it_IT", "restriper-blocked", "Il processo di restriping è bloccato"),
+  ("it_CH", "restriper-blocked", "Il processo di restriping è bloccato"),
+  ("ja_JP", "restriper-blocked", "リストライプがブロックされました"),
+  ("ko_KR", "restriper-blocked", "Restriper(리스트라이퍼)가 차단되었습니다."),
+  ("zh_TW", "restriper-blocked", "重新剥离器已被阻塞。"),
+  ("pl_PL", "restriper-blocked", "Restriper jest zablokowany"),
+  ("pt_BR", "restriper-blocked", "Restriper bloqueado"),
+  ("pt_PT", "restriper-blocked", "Restriper bloqueado"),
+  ("sk_SK", "restriper-blocked", "Restriper je zablokovaný"),
+  ("es_ES", "restriper-blocked", "El proceso de Restripe está bloqueado"),
+  ("tr_TR", "restriper-blocked", "Tekrar oluşturma engellendi");

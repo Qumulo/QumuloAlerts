@@ -1,4 +1,13 @@
-﻿# QumuloAlerts Changelog
+# QumuloAlerts Changelog
+
+## 7.2.8
+- Bug Fix: Multiple publisher plugin bug fixes — fan deviation crash on dead fan, restriper estimated seconds always reported as zero, cloud monitoring state never refreshed between poll cycles
+- Bug Fix: Multiple consumer plugin bug fixes — restriper blocked events dropped delivery for all users, disk/node/capacity/FTP plugins could crash on certain message types
+- Bug Fix: Base plugin class `is_activated()` method was unreachable after plugin startup due to a name collision with its own internal state variable
+- Bug Fix: Several AlertsUtils correctness fixes — ConfigDB returned wrong value from ClickSend lookup, ClusterRoutines raised exception class instead of instance, exception class had wrong attribute reference in its string method
+- Bug Fix: Users API role assignment failed with an AttributeError on every update request
+- Enhancement: Cluster connectivity alerts now include the cluster name in the message body; translations updated for all 20 supported locales
+- New: Added missing `restriper-blocked` translation key for all 20 supported locales
 
 ## 7.2.7
 - Enhancement: Dynamic plugin version gating — each `.plugin` file now declares an optional `MinimumClusterVersion`; the Collector skips any plugin whose minimum exceeds the connected cluster's Core version and logs the reason; `ThreadedPlugin` exposes `self.cluster_version` as a version tuple so plugins can branch between API endpoints at runtime without additional cluster calls

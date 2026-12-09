@@ -1,0 +1,49 @@
+use alerts;
+
+# Add cluster-offline and cluster-online translation keys for all locales (existing installs).
+# These replace the bare status-offline / status-online lookups in the monitoring consumer,
+# giving a full descriptive sentence instead of a single word.
+
+insert ignore into lang_translations
+       (locale, lookup_name, message)
+   values
+       ("en_GB", "cluster-offline", "QumuloAlerts has lost connectivity to cluster {cluster_name}."),
+       ("en_GB", "cluster-online",  "QumuloAlerts has restored connectivity to cluster {cluster_name}."),
+       ("en_US", "cluster-offline", "QumuloAlerts has lost connectivity to cluster {cluster_name}."),
+       ("en_US", "cluster-online",  "QumuloAlerts has restored connectivity to cluster {cluster_name}."),
+       ("fr_BE", "cluster-offline", "QumuloAlerts a perdu la connectivité avec le cluster {cluster_name}."),
+       ("fr_BE", "cluster-online",  "QumuloAlerts a rétabli la connectivité avec le cluster {cluster_name}."),
+       ("fr_CA", "cluster-offline", "QumuloAlerts a perdu la connectivité avec le cluster {cluster_name}."),
+       ("fr_CA", "cluster-online",  "QumuloAlerts a rétabli la connectivité avec le cluster {cluster_name}."),
+       ("fr_FR", "cluster-offline", "QumuloAlerts a perdu la connectivité avec le cluster {cluster_name}."),
+       ("fr_FR", "cluster-online",  "QumuloAlerts a rétabli la connectivité avec le cluster {cluster_name}."),
+       ("de_AT", "cluster-offline", "QumuloAlerts hat die Verbindung zum Cluster {cluster_name} verloren."),
+       ("de_AT", "cluster-online",  "QumuloAlerts hat die Verbindung zum Cluster {cluster_name} wiederhergestellt."),
+       ("de_CH", "cluster-offline", "QumuloAlerts hat die Verbindung zum Cluster {cluster_name} verloren."),
+       ("de_CH", "cluster-online",  "QumuloAlerts hat die Verbindung zum Cluster {cluster_name} wiederhergestellt."),
+       ("de_DE", "cluster-offline", "QumuloAlerts hat die Verbindung zum Cluster {cluster_name} verloren."),
+       ("de_DE", "cluster-online",  "QumuloAlerts hat die Verbindung zum Cluster {cluster_name} wiederhergestellt."),
+       ("hu_HU", "cluster-offline", "A QumuloAlerts elvesztette a kapcsolatot a(z) {cluster_name} fürttel."),
+       ("hu_HU", "cluster-online",  "A QumuloAlerts visszaállította a kapcsolatot a(z) {cluster_name} fürttel."),
+       ("it_CH", "cluster-offline", "QumuloAlerts ha perso la connettività al cluster {cluster_name}."),
+       ("it_CH", "cluster-online",  "QumuloAlerts ha ripristinato la connettività al cluster {cluster_name}."),
+       ("it_IT", "cluster-offline", "QumuloAlerts ha perso la connettività al cluster {cluster_name}."),
+       ("it_IT", "cluster-online",  "QumuloAlerts ha ripristinato la connettività al cluster {cluster_name}."),
+       ("ja_JP", "cluster-offline", "QumuloAlerts はクラスター {cluster_name} への接続を失いました。"),
+       ("ja_JP", "cluster-online",  "QumuloAlerts はクラスター {cluster_name} への接続を回復しました。"),
+       ("ko_KR", "cluster-offline", "QumuloAlerts가 클러스터 {cluster_name}에 대한 연결을 잃었습니다."),
+       ("ko_KR", "cluster-online",  "QumuloAlerts가 클러스터 {cluster_name}에 대한 연결을 복구했습니다."),
+       ("pl_PL", "cluster-offline", "QumuloAlerts utracił łączność z klastrem {cluster_name}."),
+       ("pl_PL", "cluster-online",  "QumuloAlerts przywrócił łączność z klastrem {cluster_name}."),
+       ("pt_BR", "cluster-offline", "QumuloAlerts perdeu a conectividade com o cluster {cluster_name}."),
+       ("pt_BR", "cluster-online",  "QumuloAlerts restaurou a conectividade com o cluster {cluster_name}."),
+       ("pt_PT", "cluster-offline", "QumuloAlerts perdeu a conectividade com o cluster {cluster_name}."),
+       ("pt_PT", "cluster-online",  "QumuloAlerts restaurou a conectividade com o cluster {cluster_name}."),
+       ("sk_SK", "cluster-offline", "QumuloAlerts stratil pripojenie ku klastru {cluster_name}."),
+       ("sk_SK", "cluster-online",  "QumuloAlerts obnovil pripojenie ku klastru {cluster_name}."),
+       ("es_ES", "cluster-offline", "QumuloAlerts ha perdido la conectividad con el clúster {cluster_name}."),
+       ("es_ES", "cluster-online",  "QumuloAlerts ha restaurado la conectividad con el clúster {cluster_name}."),
+       ("tr_TR", "cluster-offline", "QumuloAlerts, {cluster_name} kümesiyle bağlantısını kaybetti."),
+       ("tr_TR", "cluster-online",  "QumuloAlerts, {cluster_name} kümesiyle bağlantısını yeniden kurdu."),
+       ("zh_TW", "cluster-offline", "QumuloAlerts 已失去與叢集 {cluster_name} 的連線。"),
+       ("zh_TW", "cluster-online",  "QumuloAlerts 已恢復與叢集 {cluster_name} 的連線。");
